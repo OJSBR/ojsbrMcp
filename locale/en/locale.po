@@ -1,0 +1,322 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: ojsbrMcp\n"
+"Language: en\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "plugins.generic.ojsbrMcp.displayName"
+msgstr "OJSBR MCP (AI agents)"
+
+msgid "plugins.generic.ojsbrMcp.description"
+msgstr "An MCP server inside OJS: AI agents (Codex, Claude Code, Cursor...) do editorial work through tools, each with its own credential limited to chosen journals and tools and to what the bound account may do, with an audit log of every call. By OJSBR."
+
+msgid "plugins.generic.ojsbrMcp.menu"
+msgstr "MCP (AI agents)"
+
+msgid "plugins.generic.ojsbrMcp.manage"
+msgstr "Credentials and audit"
+
+msgid "plugins.generic.ojsbrMcp.pageTitle"
+msgstr "MCP: AI agents"
+
+msgid "plugins.generic.ojsbrMcp.intro"
+msgstr "Each AI agent connects with its own credential. A credential acts as the OJS account of the person who created it and can only narrow what that account may do: the journals and tools you choose here, intersected at every call with the account's current roles and assignments. Revoking a credential blocks its next call."
+
+msgid "plugins.generic.ojsbrMcp.tab.credentials"
+msgstr "Credentials"
+
+msgid "plugins.generic.ojsbrMcp.tab.create"
+msgstr "New credential"
+
+msgid "plugins.generic.ojsbrMcp.tab.audit"
+msgstr "Audit log"
+
+msgid "plugins.generic.ojsbrMcp.tab.connect"
+msgstr "Connect a client"
+
+msgid "plugins.generic.ojsbrMcp.tab.settings"
+msgstr "Settings"
+
+msgid "plugins.generic.ojsbrMcp.token.title"
+msgstr "Credential \"{$name}\" created"
+
+msgid "plugins.generic.ojsbrMcp.token.once"
+msgstr "Copy the token now: it is shown only this once and cannot be recovered. If it is lost, revoke the credential and create another."
+
+msgid "plugins.generic.ojsbrMcp.token.label"
+msgstr "Token"
+
+msgid "plugins.generic.ojsbrMcp.token.next"
+msgstr "Store it as an environment variable (e.g. OJS_MCP_TOKEN) or in your client's secret store; see \"Connect a client\"."
+
+msgid "plugins.generic.ojsbrMcp.copy"
+msgstr "Copy"
+
+msgid "plugins.generic.ojsbrMcp.show"
+msgstr "show"
+
+msgid "plugins.generic.ojsbrMcp.credentials.scope"
+msgstr "You see the credentials of the journals you manage and your own."
+
+msgid "plugins.generic.ojsbrMcp.credentials.none"
+msgstr "No credentials yet."
+
+msgid "plugins.generic.ojsbrMcp.field.name"
+msgstr "Name"
+
+msgid "plugins.generic.ojsbrMcp.field.name.placeholder"
+msgstr "e.g. Codex – production"
+
+msgid "plugins.generic.ojsbrMcp.field.status"
+msgstr "Status"
+
+msgid "plugins.generic.ojsbrMcp.field.account"
+msgstr "OJS account"
+
+msgid "plugins.generic.ojsbrMcp.field.journals"
+msgstr "Journals"
+
+msgid "plugins.generic.ojsbrMcp.field.journal"
+msgstr "Journal"
+
+msgid "plugins.generic.ojsbrMcp.field.tools"
+msgstr "Tools"
+
+msgid "plugins.generic.ojsbrMcp.field.token"
+msgstr "Token"
+
+msgid "plugins.generic.ojsbrMcp.field.dates"
+msgstr "Dates"
+
+msgid "plugins.generic.ojsbrMcp.field.expires"
+msgstr "Expires on (optional)"
+
+msgid "plugins.generic.ojsbrMcp.field.credential"
+msgstr "Credential"
+
+msgid "plugins.generic.ojsbrMcp.field.result"
+msgstr "Result"
+
+msgid "plugins.generic.ojsbrMcp.field.tool"
+msgstr "Tool"
+
+msgid "plugins.generic.ojsbrMcp.field.from"
+msgstr "From"
+
+msgid "plugins.generic.ojsbrMcp.field.to"
+msgstr "To"
+
+msgid "plugins.generic.ojsbrMcp.field.when"
+msgstr "When"
+
+msgid "plugins.generic.ojsbrMcp.field.operation"
+msgstr "Operation"
+
+msgid "plugins.generic.ojsbrMcp.field.submission"
+msgstr "Submission"
+
+msgid "plugins.generic.ojsbrMcp.field.details"
+msgstr "Details"
+
+msgid "plugins.generic.ojsbrMcp.status.active"
+msgstr "active"
+
+msgid "plugins.generic.ojsbrMcp.status.revoked"
+msgstr "revoked"
+
+msgid "plugins.generic.ojsbrMcp.status.expired"
+msgstr "expired"
+
+msgid "plugins.generic.ojsbrMcp.confirmWrites"
+msgstr "Changes need a second, confirmed call"
+
+msgid "plugins.generic.ojsbrMcp.confirmWrites.short"
+msgstr "changes need confirmation"
+
+msgid "plugins.generic.ojsbrMcp.confirmWrites.help"
+msgstr "Recommended. A tool that changes OJS (decision, assignment, email, publication) first returns a preview without changing anything; the agent must show it to the person and call again with confirm=true. Clients such as Claude Code and Codex also ask the person before each tool call."
+
+msgid "plugins.generic.ojsbrMcp.toolCount"
+msgstr "{$tools} tools ({$writes} that change OJS)"
+
+msgid "plugins.generic.ojsbrMcp.createdOn"
+msgstr "Created {$date} by {$name}"
+
+msgid "plugins.generic.ojsbrMcp.lastUsed"
+msgstr "Last used {$date}"
+
+msgid "plugins.generic.ojsbrMcp.expiresOn"
+msgstr "Expires {$date}"
+
+msgid "plugins.generic.ojsbrMcp.revokedOn"
+msgstr "Revoked {$date} by {$name}"
+
+msgid "plugins.generic.ojsbrMcp.revoke"
+msgstr "Revoke"
+
+msgid "plugins.generic.ojsbrMcp.revoke.confirm"
+msgstr "Revoke \"{$name}\"? Its next call will be refused. This cannot be undone."
+
+msgid "plugins.generic.ojsbrMcp.revoked"
+msgstr "Credential \"{$name}\" revoked."
+
+msgid "plugins.generic.ojsbrMcp.removeJournal"
+msgstr "Remove this journal"
+
+msgid "plugins.generic.ojsbrMcp.removeJournal.confirm"
+msgstr "Take this journal out of \"{$name}\"? It keeps working in its other journals."
+
+msgid "plugins.generic.ojsbrMcp.journalRemoved"
+msgstr "This journal was taken out of \"{$name}\"."
+
+msgid "plugins.generic.ojsbrMcp.create.account"
+msgstr "The credential will act as your account: {$user}."
+
+msgid "plugins.generic.ojsbrMcp.create.noJournals"
+msgstr "You have no journal where you can create credentials (plugin enabled and an editorial role)."
+
+msgid "plugins.generic.ojsbrMcp.create.submit"
+msgstr "Create credential"
+
+msgid "plugins.generic.ojsbrMcp.tools.help"
+msgstr "Choose only what the agent needs. Read-only tools never change anything."
+
+msgid "plugins.generic.ojsbrMcp.preset.read"
+msgstr "Read only"
+
+msgid "plugins.generic.ojsbrMcp.preset.all"
+msgstr "Full editor"
+
+msgid "plugins.generic.ojsbrMcp.preset.none"
+msgstr "None"
+
+msgid "plugins.generic.ojsbrMcp.tool.write"
+msgstr "changes OJS"
+
+msgid "plugins.generic.ojsbrMcp.tool.destructive"
+msgstr "sensitive"
+
+msgid "plugins.generic.ojsbrMcp.category.journal"
+msgstr "Journal"
+
+msgid "plugins.generic.ojsbrMcp.category.submissions"
+msgstr "Submissions"
+
+msgid "plugins.generic.ojsbrMcp.category.workflow"
+msgstr "Workflow and decisions"
+
+msgid "plugins.generic.ojsbrMcp.category.review"
+msgstr "Peer review"
+
+msgid "plugins.generic.ojsbrMcp.category.discussions"
+msgstr "Discussions"
+
+msgid "plugins.generic.ojsbrMcp.category.publication"
+msgstr "Publication"
+
+msgid "plugins.generic.ojsbrMcp.category.files"
+msgstr "Files and galleys"
+
+msgid "plugins.generic.ojsbrMcp.category.issues"
+msgstr "Issues"
+
+msgid "plugins.generic.ojsbrMcp.category.users"
+msgstr "People"
+
+msgid "plugins.generic.ojsbrMcp.category.stats"
+msgstr "Statistics"
+
+msgid "plugins.generic.ojsbrMcp.error.name"
+msgstr "Give the credential a name."
+
+msgid "plugins.generic.ojsbrMcp.error.journals"
+msgstr "Choose at least one journal."
+
+msgid "plugins.generic.ojsbrMcp.error.tools"
+msgstr "Choose at least one tool."
+
+msgid "plugins.generic.ojsbrMcp.error.expires"
+msgstr "The expiry date must be in the future."
+
+msgid "plugins.generic.ojsbrMcp.error.notAllowed"
+msgstr "You are not allowed to change this credential."
+
+msgid "plugins.generic.ojsbrMcp.audit.help"
+msgstr "Every tool call (refused and failed ones included), every refused authentication, and every change to a credential. Tokens and editorial content are never recorded. Entries remain after a credential is revoked."
+
+msgid "plugins.generic.ojsbrMcp.audit.total"
+msgstr "{$total} entries"
+
+msgid "plugins.generic.ojsbrMcp.audit.by"
+msgstr "by {$name}"
+
+msgid "plugins.generic.ojsbrMcp.filter"
+msgstr "Filter"
+
+msgid "plugins.generic.ojsbrMcp.page"
+msgstr "Page {$page} of {$pages}"
+
+msgid "plugins.generic.ojsbrMcp.result.success"
+msgstr "success"
+
+msgid "plugins.generic.ojsbrMcp.result.preview"
+msgstr "preview"
+
+msgid "plugins.generic.ojsbrMcp.result.denied"
+msgstr "denied"
+
+msgid "plugins.generic.ojsbrMcp.result.invalid"
+msgstr "invalid"
+
+msgid "plugins.generic.ojsbrMcp.result.error"
+msgstr "error"
+
+msgid "plugins.generic.ojsbrMcp.result.unauthenticated"
+msgstr "not authenticated"
+
+msgid "plugins.generic.ojsbrMcp.result.limited"
+msgstr "rate limited"
+
+msgid "plugins.generic.ojsbrMcp.connect.intro"
+msgstr "Connect any client that speaks MCP over Streamable HTTP with a Bearer token. Use the site endpoint for every journal of the credential, or the journal endpoint to work in this journal only."
+
+msgid "plugins.generic.ojsbrMcp.connect.site"
+msgstr "Site endpoint (all journals of the credential)"
+
+msgid "plugins.generic.ojsbrMcp.connect.journal"
+msgstr "Endpoint of this journal"
+
+msgid "plugins.generic.ojsbrMcp.connect.env"
+msgstr "Keep the token in an environment variable (OJS_MCP_TOKEN in the examples), never in files under version control."
+
+msgid "plugins.generic.ojsbrMcp.connect.bridge"
+msgstr "(through mcp-remote)"
+
+msgid "plugins.generic.ojsbrMcp.connect.test"
+msgstr "Test with curl"
+
+msgid "plugins.generic.ojsbrMcp.connect.headerFallback"
+msgstr "If the server strips the Authorization header (some Apache/PHP-FPM setups), send the token in X-MCP-Token instead, or add to .htaccess: SetEnvIf Authorization \"(.*)\" HTTP_AUTHORIZATION=$1"
+
+msgid "plugins.generic.ojsbrMcp.settings.allowEditors"
+msgstr "Section editors and assistants of this journal may create credentials for themselves"
+
+msgid "plugins.generic.ojsbrMcp.settings.allowEditors.help"
+msgstr "Their credentials act as their own accounts, so they only reach the submissions they are assigned to."
+
+msgid "plugins.generic.ojsbrMcp.settings.site"
+msgstr "Site settings (administrators)"
+
+msgid "plugins.generic.ojsbrMcp.settings.rateLimit"
+msgstr "Tool calls per minute per credential (0 = no limit)"
+
+msgid "plugins.generic.ojsbrMcp.settings.maxFileMb"
+msgstr "Largest file read or uploaded by a tool (MB)"
+
+msgid "plugins.generic.ojsbrMcp.settings.siteReadOnly"
+msgstr "Site settings: {$rate} calls per minute per credential, files up to {$size} MB (changed by the site administrator)."
+
+msgid "plugins.generic.ojsbrMcp.settingsSaved"
+msgstr "Settings saved."

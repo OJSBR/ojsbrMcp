@@ -1,0 +1,3 @@
+#!/bin/sh
+# Run a command in the dev OJS container: tools/dev/ojs.sh php ...
+exec docker compose -f "$(dirname "$0")/docker-compose.yml" -p ojsbrmcp exec -T ojs "$@"

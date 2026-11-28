@@ -1,0 +1,26 @@
+# Clean OJS 3.5 for developing and testing the plugin (not shipped: tools/ is export-ignored).
+#   docker compose -f tools/dev/docker-compose.yml up -d && tools/dev/install.sh
+services:
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: root
+      MARIADB_DATABASE: ojs
+      MARIADB_USER: ojs
+      MARIADB_PASSWORD: ojs
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      retries: 30
+  ojs:
+    image: pkpofficial/ojs:${OJS_TAG:-3_5_0-6}
+    platform: linux/amd64
+    ports:
+      - "${OJS_PORT:-8090}:80"
+    environment:
+      SERVERNAME: localhost
+    volumes:
+      - ../..:/var/www/html/plugins/generic/ojsbrMcp
+    depends_on:
+      db:
+        condition: service_healthy

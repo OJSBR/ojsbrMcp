@@ -1,0 +1,47 @@
+/* OJSBR MCP: management page. */
+.ojsbrMcp { max-width: 100%; }
+.ojsbrMcp__intro { max-width: 60rem; }
+.ojsbrMcp__muted { color: #5c5c5c; }
+.ojsbrMcp__small { font-size: 0.8125rem; }
+.ojsbrMcp__mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.8125rem; word-break: break-all; }
+.ojsbrMcp__message { padding: 0.75rem 1rem; border-radius: 4px; margin: 1rem 0; border-left: 4px solid; }
+.ojsbrMcp__message--error { background: #fdecea; border-color: #d00a0a; }
+.ojsbrMcp__message--notice { background: #e8f5e9; border-color: #00b24e; }
+.ojsbrMcp__token { background: #fff8e1; border: 2px solid #e08914; border-radius: 4px; padding: 1rem 1.25rem; margin: 1rem 0; }
+.ojsbrMcp__token h2 { margin-top: 0; font-size: 1.125rem; }
+.ojsbrMcp__copy { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.ojsbrMcp__copy input { flex: 1 1 28rem; padding: 0.5rem; }
+.ojsbrMcp__tabs { display: flex; gap: 0.25rem; border-bottom: 1px solid #ddd; margin: 1.5rem 0 0; flex-wrap: wrap; }
+.ojsbrMcp__tab { padding: 0.5rem 1rem; text-decoration: none; border: 1px solid transparent; border-bottom: none; border-radius: 4px 4px 0 0; color: #006798; }
+.ojsbrMcp__tab--current { border-color: #ddd; background: #fff; font-weight: 700; color: #222; margin-bottom: -1px; }
+.ojsbrMcp__panel { background: #fff; border: 1px solid #ddd; border-top: none; padding: 1rem 1.25rem 1.5rem; }
+.ojsbrMcp__tableWrap { overflow-x: auto; }
+.ojsbrMcp__table { width: 100%; border-collapse: collapse; font-size: 0.875rem; }
+.ojsbrMcp__table th, .ojsbrMcp__table td { text-align: left; vertical-align: top; padding: 0.5rem; border-bottom: 1px solid #eee; }
+.ojsbrMcp__table th { background: #f7f7f7; font-weight: 700; }
+.ojsbrMcp__row--revoked, .ojsbrMcp__row--expired { opacity: 0.6; }
+.ojsbrMcp__actions form { display: inline-block; margin: 0 0.25rem 0.25rem 0; }
+.ojsbrMcp__badge { display: inline-block; padding: 0.1rem 0.45rem; border-radius: 999px; font-size: 0.75rem; font-weight: 700; background: #eee; color: #333; }
+.ojsbrMcp__badge--active, .ojsbrMcp__badge--success { background: #e1f5e7; color: #0a6b2f; }
+.ojsbrMcp__badge--preview { background: #e7f0fb; color: #1d4f91; }
+.ojsbrMcp__badge--revoked, .ojsbrMcp__badge--expired { background: #eee; color: #555; }
+.ojsbrMcp__badge--denied, .ojsbrMcp__badge--unauthenticated, .ojsbrMcp__badge--destructive { background: #fdecea; color: #a00; }
+.ojsbrMcp__badge--error, .ojsbrMcp__badge--limited { background: #fff3e0; color: #8a4b00; }
+.ojsbrMcp__badge--invalid, .ojsbrMcp__badge--write { background: #fff8e1; color: #7a5a00; }
+.ojsbrMcp__form label { display: block; margin-top: 1rem; font-weight: 700; }
+.ojsbrMcp__form input[type="text"], .ojsbrMcp__form input[type="date"], .ojsbrMcp__form input[type="number"] { padding: 0.4rem; min-width: 18rem; max-width: 100%; }
+.ojsbrMcp__form fieldset { border: 1px solid #ddd; border-radius: 4px; margin-top: 1rem; padding: 0.75rem 1rem; }
+.ojsbrMcp__form legend { font-weight: 700; padding: 0 0.25rem; }
+.ojsbrMcp__form .ojsbrMcp__check, .ojsbrMcp__check { display: flex; gap: 0.5rem; align-items: flex-start; font-weight: 400; margin-top: 0.4rem; }
+.ojsbrMcp__toolGroup h3 { font-size: 0.9375rem; margin: 1rem 0 0.25rem; border-bottom: 1px solid #eee; }
+.ojsbrMcp__filters { display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: flex-end; margin: 0.5rem 0 1rem; }
+.ojsbrMcp__filters label { display: flex; flex-direction: column; font-size: 0.8125rem; font-weight: 700; }
+.ojsbrMcp__code { background: #1f2430; color: #e6e6e6; padding: 0.75rem 1rem; border-radius: 4px; overflow-x: auto; font-size: 0.8125rem; white-space: pre; }
+.ojsbrMcp__endpoints dt { font-weight: 700; margin-top: 0.5rem; }
+.ojsbrMcp__endpoints dd { margin-left: 0; }
+.ojsbrMcp__pager a { padding: 0 0.5rem; }
+.ojsbrMcp .pkpButton { display: inline-block; padding: 0.35rem 0.8rem; border: 1px solid #bbb; border-radius: 3px; background: #fff; color: #006798; font-weight: 700; font-size: 0.8125rem; cursor: pointer; line-height: 1.4; }
+.ojsbrMcp .pkpButton:hover, .ojsbrMcp .pkpButton:focus { border-color: #006798; }
+.ojsbrMcp .pkpButton--isPrimary { background: #006798; border-color: #006798; color: #fff; }
+.ojsbrMcp .pkpButton--isWarnable { color: #d00a0a; }
+.ojsbrMcp .pkpButton--isWarnable:hover { border-color: #d00a0a; }

@@ -1,0 +1,322 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: ojsbrMcp\n"
+"Language: es\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "plugins.generic.ojsbrMcp.displayName"
+msgstr "OJSBR MCP (agentes de IA)"
+
+msgid "plugins.generic.ojsbrMcp.description"
+msgstr "Un servidor MCP dentro de OJS: agentes de IA (Codex, Claude Code, Cursor...) realizan el trabajo editorial mediante herramientas, cada uno con su credencial limitada a las revistas y herramientas elegidas y a lo que la cuenta vinculada puede hacer, con registro de auditoría de cada llamada. Por OJSBR."
+
+msgid "plugins.generic.ojsbrMcp.menu"
+msgstr "MCP (agentes de IA)"
+
+msgid "plugins.generic.ojsbrMcp.manage"
+msgstr "Credenciales y auditoría"
+
+msgid "plugins.generic.ojsbrMcp.pageTitle"
+msgstr "MCP: agentes de IA"
+
+msgid "plugins.generic.ojsbrMcp.intro"
+msgstr "Cada agente de IA se conecta con su propia credencial. La credencial actúa como la cuenta OJS de quien la creó y solo puede restringir lo que esa cuenta puede hacer: las revistas y herramientas elegidas aquí, cruzadas en cada llamada con los roles y asignaciones actuales de la cuenta. Revocar una credencial bloquea la siguiente llamada."
+
+msgid "plugins.generic.ojsbrMcp.tab.credentials"
+msgstr "Credenciales"
+
+msgid "plugins.generic.ojsbrMcp.tab.create"
+msgstr "Nueva credencial"
+
+msgid "plugins.generic.ojsbrMcp.tab.audit"
+msgstr "Auditoría"
+
+msgid "plugins.generic.ojsbrMcp.tab.connect"
+msgstr "Conectar un cliente"
+
+msgid "plugins.generic.ojsbrMcp.tab.settings"
+msgstr "Configuración"
+
+msgid "plugins.generic.ojsbrMcp.token.title"
+msgstr "Credencial \"{$name}\" creada"
+
+msgid "plugins.generic.ojsbrMcp.token.once"
+msgstr "Copie el token ahora: se muestra solo esta vez y no puede recuperarse. Si se pierde, revoque la credencial y cree otra."
+
+msgid "plugins.generic.ojsbrMcp.token.label"
+msgstr "Token"
+
+msgid "plugins.generic.ojsbrMcp.token.next"
+msgstr "Guárdelo como variable de entorno (p. ej. OJS_MCP_TOKEN) o en el almacén de secretos del cliente; vea \"Conectar un cliente\"."
+
+msgid "plugins.generic.ojsbrMcp.copy"
+msgstr "Copiar"
+
+msgid "plugins.generic.ojsbrMcp.show"
+msgstr "mostrar"
+
+msgid "plugins.generic.ojsbrMcp.credentials.scope"
+msgstr "Ve las credenciales de las revistas que gestiona y las suyas."
+
+msgid "plugins.generic.ojsbrMcp.credentials.none"
+msgstr "Aún no hay credenciales."
+
+msgid "plugins.generic.ojsbrMcp.field.name"
+msgstr "Nombre"
+
+msgid "plugins.generic.ojsbrMcp.field.name.placeholder"
+msgstr "p. ej. Codex – producción"
+
+msgid "plugins.generic.ojsbrMcp.field.status"
+msgstr "Estado"
+
+msgid "plugins.generic.ojsbrMcp.field.account"
+msgstr "Cuenta OJS"
+
+msgid "plugins.generic.ojsbrMcp.field.journals"
+msgstr "Revistas"
+
+msgid "plugins.generic.ojsbrMcp.field.journal"
+msgstr "Revista"
+
+msgid "plugins.generic.ojsbrMcp.field.tools"
+msgstr "Herramientas"
+
+msgid "plugins.generic.ojsbrMcp.field.token"
+msgstr "Token"
+
+msgid "plugins.generic.ojsbrMcp.field.dates"
+msgstr "Fechas"
+
+msgid "plugins.generic.ojsbrMcp.field.expires"
+msgstr "Caduca el (opcional)"
+
+msgid "plugins.generic.ojsbrMcp.field.credential"
+msgstr "Credencial"
+
+msgid "plugins.generic.ojsbrMcp.field.result"
+msgstr "Resultado"
+
+msgid "plugins.generic.ojsbrMcp.field.tool"
+msgstr "Herramienta"
+
+msgid "plugins.generic.ojsbrMcp.field.from"
+msgstr "Desde"
+
+msgid "plugins.generic.ojsbrMcp.field.to"
+msgstr "Hasta"
+
+msgid "plugins.generic.ojsbrMcp.field.when"
+msgstr "Cuándo"
+
+msgid "plugins.generic.ojsbrMcp.field.operation"
+msgstr "Operación"
+
+msgid "plugins.generic.ojsbrMcp.field.submission"
+msgstr "Envío"
+
+msgid "plugins.generic.ojsbrMcp.field.details"
+msgstr "Detalles"
+
+msgid "plugins.generic.ojsbrMcp.status.active"
+msgstr "activa"
+
+msgid "plugins.generic.ojsbrMcp.status.revoked"
+msgstr "revocada"
+
+msgid "plugins.generic.ojsbrMcp.status.expired"
+msgstr "caducada"
+
+msgid "plugins.generic.ojsbrMcp.confirmWrites"
+msgstr "Los cambios requieren una segunda llamada confirmada"
+
+msgid "plugins.generic.ojsbrMcp.confirmWrites.short"
+msgstr "cambios requieren confirmación"
+
+msgid "plugins.generic.ojsbrMcp.confirmWrites.help"
+msgstr "Recomendado. Una herramienta que modifica OJS (decisión, asignación, correo, publicación) primero devuelve una vista previa sin cambiar nada; el agente debe mostrarla a la persona y llamar de nuevo con confirm=true. Clientes como Claude Code y Codex también piden permiso antes de cada llamada."
+
+msgid "plugins.generic.ojsbrMcp.toolCount"
+msgstr "{$tools} herramientas ({$writes} que modifican OJS)"
+
+msgid "plugins.generic.ojsbrMcp.createdOn"
+msgstr "Creada el {$date} por {$name}"
+
+msgid "plugins.generic.ojsbrMcp.lastUsed"
+msgstr "Último uso {$date}"
+
+msgid "plugins.generic.ojsbrMcp.expiresOn"
+msgstr "Caduca el {$date}"
+
+msgid "plugins.generic.ojsbrMcp.revokedOn"
+msgstr "Revocada el {$date} por {$name}"
+
+msgid "plugins.generic.ojsbrMcp.revoke"
+msgstr "Revocar"
+
+msgid "plugins.generic.ojsbrMcp.revoke.confirm"
+msgstr "¿Revocar \"{$name}\"? Su próxima llamada será rechazada. No se puede deshacer."
+
+msgid "plugins.generic.ojsbrMcp.revoked"
+msgstr "Credencial \"{$name}\" revocada."
+
+msgid "plugins.generic.ojsbrMcp.removeJournal"
+msgstr "Quitar esta revista"
+
+msgid "plugins.generic.ojsbrMcp.removeJournal.confirm"
+msgstr "¿Quitar esta revista de \"{$name}\"? Sigue funcionando en sus otras revistas."
+
+msgid "plugins.generic.ojsbrMcp.journalRemoved"
+msgstr "Esta revista se quitó de \"{$name}\"."
+
+msgid "plugins.generic.ojsbrMcp.create.account"
+msgstr "La credencial actuará como su cuenta: {$user}."
+
+msgid "plugins.generic.ojsbrMcp.create.noJournals"
+msgstr "No tiene revistas donde pueda crear credenciales (plugin activo y rol editorial)."
+
+msgid "plugins.generic.ojsbrMcp.create.submit"
+msgstr "Crear credencial"
+
+msgid "plugins.generic.ojsbrMcp.tools.help"
+msgstr "Elija solo lo que el agente necesita. Las herramientas de lectura nunca modifican nada."
+
+msgid "plugins.generic.ojsbrMcp.preset.read"
+msgstr "Solo lectura"
+
+msgid "plugins.generic.ojsbrMcp.preset.all"
+msgstr "Editor completo"
+
+msgid "plugins.generic.ojsbrMcp.preset.none"
+msgstr "Ninguna"
+
+msgid "plugins.generic.ojsbrMcp.tool.write"
+msgstr "modifica OJS"
+
+msgid "plugins.generic.ojsbrMcp.tool.destructive"
+msgstr "sensible"
+
+msgid "plugins.generic.ojsbrMcp.category.journal"
+msgstr "Revista"
+
+msgid "plugins.generic.ojsbrMcp.category.submissions"
+msgstr "Envíos"
+
+msgid "plugins.generic.ojsbrMcp.category.workflow"
+msgstr "Flujo y decisiones"
+
+msgid "plugins.generic.ojsbrMcp.category.review"
+msgstr "Evaluación por pares"
+
+msgid "plugins.generic.ojsbrMcp.category.discussions"
+msgstr "Discusiones"
+
+msgid "plugins.generic.ojsbrMcp.category.publication"
+msgstr "Publicación"
+
+msgid "plugins.generic.ojsbrMcp.category.files"
+msgstr "Archivos y galeradas"
+
+msgid "plugins.generic.ojsbrMcp.category.issues"
+msgstr "Números"
+
+msgid "plugins.generic.ojsbrMcp.category.users"
+msgstr "Personas"
+
+msgid "plugins.generic.ojsbrMcp.category.stats"
+msgstr "Estadísticas"
+
+msgid "plugins.generic.ojsbrMcp.error.name"
+msgstr "Dé un nombre a la credencial."
+
+msgid "plugins.generic.ojsbrMcp.error.journals"
+msgstr "Elija al menos una revista."
+
+msgid "plugins.generic.ojsbrMcp.error.tools"
+msgstr "Elija al menos una herramienta."
+
+msgid "plugins.generic.ojsbrMcp.error.expires"
+msgstr "La fecha de caducidad debe ser futura."
+
+msgid "plugins.generic.ojsbrMcp.error.notAllowed"
+msgstr "No tiene permiso para modificar esta credencial."
+
+msgid "plugins.generic.ojsbrMcp.audit.help"
+msgstr "Cada llamada a herramienta (incluidas las rechazadas y fallidas), cada autenticación rechazada y cada cambio de credencial. Nunca se registran tokens ni contenido editorial. Los registros permanecen tras la revocación."
+
+msgid "plugins.generic.ojsbrMcp.audit.total"
+msgstr "{$total} registros"
+
+msgid "plugins.generic.ojsbrMcp.audit.by"
+msgstr "por {$name}"
+
+msgid "plugins.generic.ojsbrMcp.filter"
+msgstr "Filtrar"
+
+msgid "plugins.generic.ojsbrMcp.page"
+msgstr "Página {$page} de {$pages}"
+
+msgid "plugins.generic.ojsbrMcp.result.success"
+msgstr "éxito"
+
+msgid "plugins.generic.ojsbrMcp.result.preview"
+msgstr "vista previa"
+
+msgid "plugins.generic.ojsbrMcp.result.denied"
+msgstr "denegado"
+
+msgid "plugins.generic.ojsbrMcp.result.invalid"
+msgstr "inválido"
+
+msgid "plugins.generic.ojsbrMcp.result.error"
+msgstr "error"
+
+msgid "plugins.generic.ojsbrMcp.result.unauthenticated"
+msgstr "no autenticado"
+
+msgid "plugins.generic.ojsbrMcp.result.limited"
+msgstr "límite de tasa"
+
+msgid "plugins.generic.ojsbrMcp.connect.intro"
+msgstr "Conecte cualquier cliente que hable MCP por Streamable HTTP con token Bearer. Use el punto de acceso del sitio para todas las revistas de la credencial, o el de la revista para trabajar solo en esta revista."
+
+msgid "plugins.generic.ojsbrMcp.connect.site"
+msgstr "Punto de acceso del sitio (todas las revistas de la credencial)"
+
+msgid "plugins.generic.ojsbrMcp.connect.journal"
+msgstr "Punto de acceso de esta revista"
+
+msgid "plugins.generic.ojsbrMcp.connect.env"
+msgstr "Mantenga el token en una variable de entorno (OJS_MCP_TOKEN en los ejemplos), nunca en archivos versionados."
+
+msgid "plugins.generic.ojsbrMcp.connect.bridge"
+msgstr "(mediante mcp-remote)"
+
+msgid "plugins.generic.ojsbrMcp.connect.test"
+msgstr "Probar con curl"
+
+msgid "plugins.generic.ojsbrMcp.connect.headerFallback"
+msgstr "Si el servidor elimina la cabecera Authorization (algunas configuraciones Apache/PHP-FPM), envíe el token en X-MCP-Token, o añada al .htaccess: SetEnvIf Authorization \"(.*)\" HTTP_AUTHORIZATION=$1"
+
+msgid "plugins.generic.ojsbrMcp.settings.allowEditors"
+msgstr "Los editores de sección y asistentes de esta revista pueden crear credenciales para sí mismos"
+
+msgid "plugins.generic.ojsbrMcp.settings.allowEditors.help"
+msgstr "Sus credenciales actúan como sus propias cuentas, por lo que solo alcanzan los envíos asignados."
+
+msgid "plugins.generic.ojsbrMcp.settings.site"
+msgstr "Configuración del sitio (administradores)"
+
+msgid "plugins.generic.ojsbrMcp.settings.rateLimit"
+msgstr "Llamadas por minuto por credencial (0 = sin límite)"
+
+msgid "plugins.generic.ojsbrMcp.settings.maxFileMb"
+msgstr "Archivo más grande leído o enviado por una herramienta (MB)"
+
+msgid "plugins.generic.ojsbrMcp.settings.siteReadOnly"
+msgstr "Configuración del sitio: {$rate} llamadas por minuto por credencial, archivos hasta {$size} MB (las cambia el administrador del sitio)."
+
+msgid "plugins.generic.ojsbrMcp.settingsSaved"
+msgstr "Configuración guardada."
