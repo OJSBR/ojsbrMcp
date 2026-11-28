@@ -53,6 +53,9 @@ The first number of the version names the OJS line (5 = OJS 3.5). OMP and OPS ar
 
 ## Credentials
 
+![Credentials of a journal: name, status, account, journals, tools, token hint, dates, revoke](docs/credentials-pt_BR.jpg)
+<sub>Test data on the OJSBR development installation (Portuguese interface).</sub>
+
 **Settings › MCP (AI agents)** (also *Credentials and audit* in the plugin's row of the plugins list).
 
 | Who | Sees | Can |
@@ -60,6 +63,8 @@ The first number of the version names the OJS line (5 = OJS 3.5). OMP and OPS ar
 | Site administrator | every credential and audit entry | create (any journal with the plugin on), revoke any |
 | Journal manager | credentials that include the journal, and their own; the journal's audit log | create for journals they manage; revoke credentials whose journals they all manage; **take their journal out** of any credential |
 | Section editor / assistant | their own credentials and their audit | create for themselves — only if the journal enables it in *Settings* |
+
+![New credential: name, journals, tools by category with presets](docs/create-pt_BR.jpg)
 
 - A credential is **named**, bound to the **creator's account**, has a list of **journals**, a list of **tools** (grouped by category, with *Read only* / *Full editor* presets), an optional **expiry date**, and the **confirmation** option (on by default).
 - The **token** (`ojsmcp_` + 256 random bits, base64url) is shown **once**, in the response to the creation form (never in an address). Only its **SHA-256** is stored; the list shows a hint (`ojsmcp_AbCd…wxyz`).
@@ -127,6 +132,8 @@ With **confirmation** on (default), every ✎ tool first returns:
 Only the same call with `confirm=true` applies it. The preview runs OJS's own validation (e.g. `Repo::decision()->validate()`, `validatePublish()`), so it also tells what is missing. Clients such as Claude Code and Codex also ask the person before each tool call (tools carry `readOnlyHint`/`destructiveHint` annotations). Turning confirmation off is meant for supervised automation only.
 
 ## Audit log
+
+![Audit log with filters](docs/audit-pt_BR.jpg)
 
 **Settings › MCP (AI agents) › Audit log** — filters by credential, result, tool and period.
 

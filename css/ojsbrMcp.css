@@ -45,3 +45,4 @@
 .ojsbrMcp .pkpButton--isPrimary { background: #006798; border-color: #006798; color: #fff; }
 .ojsbrMcp .pkpButton--isWarnable { color: #d00a0a; }
 .ojsbrMcp .pkpButton--isWarnable:hover { border-color: #d00a0a; }
+.ojsbrMcp__filters input, .ojsbrMcp__filters select, .ojsbrMcp__form input[type="text"], .ojsbrMcp__form input[type="date"], .ojsbrMcp__form input[type="number"] { border: 1px solid #bbb; border-radius: 3px; padding: 0.35rem; font-weight: 400; background: #fff; }
