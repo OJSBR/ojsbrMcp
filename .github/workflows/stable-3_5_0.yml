@@ -45,7 +45,10 @@ jobs:
         with:
           php-version: ${{ matrix.php-version }}
           tools: none
-      - run: find . -name '*.php' -not -path './tools/*' -print0 | xargs -0 -n1 php -l | grep -v '^No syntax errors' && exit 1 || true
+      - name: php -l
+        run: |
+          errors=$(find . -name '*.php' -not -path './tools/*' -print0 | xargs -0 -n1 php -l 2>&1 | grep -v '^No syntax errors' || true)
+          if [ -n "$errors" ]; then echo "$errors"; exit 1; fi
       - name: Locale files have the same keys
         run: |
           for l in es pt_BR; do
