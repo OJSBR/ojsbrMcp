@@ -1,7 +1,9 @@
 on: [push, pull_request]
 name: ojsbrMcp
 jobs:
+  # pkp/pkp-github-actions clones the plugin anonymously: it only runs while the repository is public.
   ojsbrMcp:
+    if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-24.04
     strategy:
       fail-fast: false
@@ -28,3 +30,24 @@ jobs:
           repository: pkp
           plugin: true
           dataset_inject: true
+
+  # While the repository is private: syntax of every PHP file on the PHP versions of OJS 3.5.
+  lint:
+    if: ${{ github.event.repository.private }}
+    runs-on: ubuntu-24.04
+    strategy:
+      matrix:
+        php-version: ['8.2', '8.3', '8.4']
+    name: lint (PHP ${{ matrix.php-version }})
+    steps:
+      - uses: actions/checkout@v4
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-version }}
+          tools: none
+      - run: find . -name '*.php' -not -path './tools/*' -print0 | xargs -0 -n1 php -l | grep -v '^No syntax errors' && exit 1 || true
+      - name: Locale files have the same keys
+        run: |
+          for l in es pt_BR; do
+            diff <(grep '^msgid' locale/en/locale.po) <(grep '^msgid' locale/$l/locale.po)
+          done
