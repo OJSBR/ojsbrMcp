@@ -671,3 +671,321 @@ msgstr "Views and downloads"
 
 msgid "plugins.generic.ojsbrMcp.tool.get_publication_stats.description"
 msgstr "Abstract views and galley downloads."
+
+msgid "plugins.generic.ojsbrMcp.category.plugins"
+msgstr "Plugins"
+
+msgid "plugins.generic.ojsbrMcp.category.ojsbr"
+msgstr "OJSBR plugins"
+
+msgid "plugins.generic.ojsbrMcp.tool.list_plugins"
+msgstr "List plugins"
+
+msgid "plugins.generic.ojsbrMcp.tool.list_plugins.description"
+msgstr "Installed plugins, whether each is on in the journal, and the MCP tools for it."
+
+msgid "plugins.generic.ojsbrMcp.tool.set_plugin_enabled"
+msgstr "Turn plugin on or off"
+
+msgid "plugins.generic.ojsbrMcp.tool.set_plugin_enabled.description"
+msgstr "Turn a plugin on or off in the journal."
+
+msgid "plugins.generic.ojsbrMcp.tool.get_plugin_settings"
+msgstr "Plugin settings"
+
+msgid "plugins.generic.ojsbrMcp.tool.get_plugin_settings.description"
+msgstr "The settings of a plugin for the journal (secrets hidden)."
+
+msgid "plugins.generic.ojsbrMcp.tool.update_plugin_settings"
+msgstr "Change plugin settings"
+
+msgid "plugins.generic.ojsbrMcp.tool.update_plugin_settings.description"
+msgstr "Change settings of a plugin (never secrets)."
+
+msgid "plugins.generic.ojsbrMcp.tool.set_active_theme"
+msgstr "Change theme"
+
+msgid "plugins.generic.ojsbrMcp.tool.set_active_theme.description"
+msgstr "Change the theme of the journal."
+
+msgid "plugins.generic.ojsbrMcp.tool.check_submission_requirements"
+msgstr "Check submission requirements"
+
+msgid "plugins.generic.ojsbrMcp.tool.check_submission_requirements.description"
+msgstr "What a submission is missing (metadata, languages, files, contributors), including plugin rules."
+
+msgid "plugins.generic.ojsbrMcp.tool.blind_review_check"
+msgstr "Check anonymity of review files"
+
+msgid "plugins.generic.ojsbrMcp.tool.blind_review_check.description"
+msgstr "blindReviewGuard: find what identifies the authors in review files, without changing them."
+
+msgid "plugins.generic.ojsbrMcp.tool.blind_review_history"
+msgstr "Anonymity check history"
+
+msgid "plugins.generic.ojsbrMcp.tool.blind_review_history.description"
+msgstr "blindReviewGuard: findings and cleanings recorded for a submission."
+
+msgid "plugins.generic.ojsbrMcp.tool.article_citations"
+msgstr "Citations of an article"
+
+msgid "plugins.generic.ojsbrMcp.tool.article_citations.description"
+msgstr "citations: who cites an article (Crossref, Scopus, Europe PMC)."
+
+msgid "plugins.generic.ojsbrMcp.tool.coauthors_sync"
+msgstr "Co-authors as participants"
+
+msgid "plugins.generic.ojsbrMcp.tool.coauthors_sync.description"
+msgstr "coAuthorParticipants: make the co-authors participants of the workflow."
+
+msgid "plugins.generic.ojsbrMcp.tool.coauthors_log"
+msgstr "Co-author log"
+
+msgid "plugins.generic.ojsbrMcp.tool.coauthors_log.description"
+msgstr "coAuthorParticipants: accounts, assignments and emails done for co-authors."
+
+msgid "plugins.generic.ojsbrMcp.tool.coauthors_retry_emails"
+msgstr "Retry co-author emails"
+
+msgid "plugins.generic.ojsbrMcp.tool.coauthors_retry_emails.description"
+msgstr "coAuthorParticipants: send again the failed emails."
+
+msgid "plugins.generic.ojsbrMcp.tool.split_keywords"
+msgstr "Split pasted keywords"
+
+msgid "plugins.generic.ojsbrMcp.tool.split_keywords.description"
+msgstr "controlledVocabSplitter: split keywords typed in one line into terms."
+
+msgid "plugins.generic.ojsbrMcp.tool.conference_issue_event"
+msgstr "Conference data of an issue"
+
+msgid "plugins.generic.ojsbrMcp.tool.conference_issue_event.description"
+msgstr "crossrefConference: event data of an issue deposited as proceedings."
+
+msgid "plugins.generic.ojsbrMcp.tool.galley_doi_check"
+msgstr "Galley DOIs"
+
+msgid "plugins.generic.ojsbrMcp.tool.galley_doi_check.description"
+msgstr "crossrefGalleyDoi: which galleys are deposited with their own DOI."
+
+msgid "plugins.generic.ojsbrMcp.tool.custom_metadata_get"
+msgstr "Extra metadata fields"
+
+msgid "plugins.generic.ojsbrMcp.tool.custom_metadata_get.description"
+msgstr "customMetadata: the journal's extra fields and their values."
+
+msgid "plugins.generic.ojsbrMcp.tool.custom_metadata_set"
+msgstr "Fill extra metadata"
+
+msgid "plugins.generic.ojsbrMcp.tool.custom_metadata_set.description"
+msgstr "customMetadata: set extra fields on a version."
+
+msgid "plugins.generic.ojsbrMcp.tool.most_read_articles"
+msgstr "Most read articles"
+
+msgid "plugins.generic.ojsbrMcp.tool.most_read_articles.description"
+msgstr "mostRead: the most read articles of the period."
+
+msgid "plugins.generic.ojsbrMcp.tool.jats_galley"
+msgstr "JATS galley"
+
+msgid "plugins.generic.ojsbrMcp.tool.jats_galley.description"
+msgstr "ojsbrJatsViewer: check an XML galley and refresh its rendering."
+
+msgid "plugins.generic.ojsbrMcp.tool.reviewer_link_audit"
+msgstr "Reviewer link audit"
+
+msgid "plugins.generic.ojsbrMcp.tool.reviewer_link_audit.description"
+msgstr "ojsbrReviewerMagicLink: one-click reviewer logins and link validity."
+
+msgid "plugins.generic.ojsbrMcp.tool.search_articles"
+msgstr "Search published articles"
+
+msgid "plugins.generic.ojsbrMcp.tool.search_articles.description"
+msgstr "ojsbrSearch: ranked full-text search of published articles."
+
+msgid "plugins.generic.ojsbrMcp.tool.search_index_status"
+msgstr "Search index status"
+
+msgid "plugins.generic.ojsbrMcp.tool.search_index_status.description"
+msgstr "ojsbrSearch: index state, missing articles and last 24 hours."
+
+msgid "plugins.generic.ojsbrMcp.tool.search_index_rebuild"
+msgstr "Rebuild search index"
+
+msgid "plugins.generic.ojsbrMcp.tool.search_index_rebuild.description"
+msgstr "ojsbrSearch: rebuild the index, index one article or clear the cache."
+
+msgid "plugins.generic.ojsbrMcp.tool.service_orders_list"
+msgstr "OJSBR service orders"
+
+msgid "plugins.generic.ojsbrMcp.tool.service_orders_list.description"
+msgstr "ojsbrServices: the JATS markup orders of the submissions."
+
+msgid "plugins.generic.ojsbrMcp.tool.service_order_get"
+msgstr "Refresh service order"
+
+msgid "plugins.generic.ojsbrMcp.tool.service_order_get.description"
+msgstr "ojsbrServices: ask the OJSBR connector for an order."
+
+msgid "plugins.generic.ojsbrMcp.tool.service_order_create"
+msgstr "Create service order"
+
+msgid "plugins.generic.ojsbrMcp.tool.service_order_create.description"
+msgstr "ojsbrServices: create a JATS markup order (may be billed)."
+
+msgid "plugins.generic.ojsbrMcp.tool.sitemap"
+msgstr "Sitemap"
+
+msgid "plugins.generic.ojsbrMcp.tool.sitemap.description"
+msgstr "ojsbrSitemap: sitemap status and regeneration."
+
+msgid "plugins.generic.ojsbrMcp.tool.set_submission_date"
+msgstr "Change submission date"
+
+msgid "plugins.generic.ojsbrMcp.tool.set_submission_date.description"
+msgstr "ojsbrSubmissionDate: correct the date a submission was submitted."
+
+msgid "plugins.generic.ojsbrMcp.tool.queue_report_summary"
+msgstr "Queue report: totals"
+
+msgid "plugins.generic.ojsbrMcp.tool.queue_report_summary.description"
+msgstr "ojsbrSubmissionQueueReport: totals of the dashboard lists and situations."
+
+msgid "plugins.generic.ojsbrMcp.tool.queue_report_rows"
+msgstr "Queue report: rows"
+
+msgid "plugins.generic.ojsbrMcp.tool.queue_report_rows.description"
+msgstr "ojsbrSubmissionQueueReport: submissions with editors, reviewers and deadlines."
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_list"
+msgstr "List newsletters"
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_list.description"
+msgstr "Newsletters and their sends."
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_get"
+msgstr "Read newsletter"
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_get.description"
+msgstr "A newsletter with audience, contents and sends."
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_save_draft"
+msgstr "Write newsletter draft"
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_save_draft.description"
+msgstr "Create or change a newsletter draft."
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_recipients"
+msgstr "Count recipients"
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_recipients.description"
+msgstr "How many people a newsletter would reach."
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_send"
+msgstr "Send newsletter"
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_send.description"
+msgstr "Start sending a newsletter (cannot be undone)."
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_cancel"
+msgstr "Cancel newsletter"
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_cancel.description"
+msgstr "Cancel a draft or a send."
+
+msgid "plugins.generic.ojsbrMcp.tool.set_contributor_orcid"
+msgstr "Set contributor ORCID"
+
+msgid "plugins.generic.ojsbrMcp.tool.set_contributor_orcid.description"
+msgstr "orcidManualEntry: type a checked ORCID iD for a contributor."
+
+msgid "plugins.generic.ojsbrMcp.tool.preservation_status"
+msgstr "Preservation (PKP PN)"
+
+msgid "plugins.generic.ojsbrMcp.tool.preservation_status.description"
+msgstr "pln: preservation readiness and deposits."
+
+msgid "plugins.generic.ojsbrMcp.tool.preservation_reset_deposit"
+msgstr "Resend deposit"
+
+msgid "plugins.generic.ojsbrMcp.tool.preservation_reset_deposit.description"
+msgstr "pln: queue a deposit again."
+
+msgid "plugins.generic.ojsbrMcp.tool.articles_by_same_author"
+msgstr "Articles by the same author"
+
+msgid "plugins.generic.ojsbrMcp.tool.articles_by_same_author.description"
+msgstr "recommendByAuthor: other articles by the authors of an article."
+
+msgid "plugins.generic.ojsbrMcp.tool.similar_articles"
+msgstr "Similar articles"
+
+msgid "plugins.generic.ojsbrMcp.tool.similar_articles.description"
+msgstr "recommendBySimilarity: similar articles, also for submissions in review."
+
+msgid "plugins.generic.ojsbrMcp.tool.reviewer_directory_search"
+msgstr "Reviewer directory"
+
+msgid "plugins.generic.ojsbrMcp.tool.reviewer_directory_search.description"
+msgstr "reviewerDirectory: reviewers with workload, rates and situation."
+
+msgid "plugins.generic.ojsbrMcp.tool.reviewer_roster"
+msgstr "Reviewer roster"
+
+msgid "plugins.generic.ojsbrMcp.tool.reviewer_roster.description"
+msgstr "reviewerDirectory: reviewers who completed reviews in a period or issue."
+
+msgid "plugins.generic.ojsbrMcp.tool.reviewers_lattes"
+msgstr "Reviewers and Lattes"
+
+msgid "plugins.generic.ojsbrMcp.tool.reviewers_lattes.description"
+msgstr "reviewerLattes: reviewers with or without a Lattes CV."
+
+msgid "plugins.generic.ojsbrMcp.tool.set_reviewer_lattes"
+msgstr "Set Lattes link"
+
+msgid "plugins.generic.ojsbrMcp.tool.set_reviewer_lattes.description"
+msgstr "reviewerLattes: save a validated Lattes CV link."
+
+msgid "plugins.generic.ojsbrMcp.tool.reviewer_recommendation_options"
+msgstr "Reviewer recommendation options"
+
+msgid "plugins.generic.ojsbrMcp.tool.reviewer_recommendation_options.description"
+msgstr "reviewerRecommendationManager: the journal's recommendation labels and use."
+
+msgid "plugins.generic.ojsbrMcp.tool.share_buttons"
+msgstr "Share buttons"
+
+msgid "plugins.generic.ojsbrMcp.tool.share_buttons.description"
+msgstr "shariff: read or change the share buttons."
+
+msgid "plugins.generic.ojsbrMcp.tool.editorial_team_text"
+msgstr "Editorial team page"
+
+msgid "plugins.generic.ojsbrMcp.tool.editorial_team_text.description"
+msgstr "staticEditorialTeam: read or replace the editorial team text."
+
+msgid "plugins.generic.ojsbrMcp.tool.article_view_counts"
+msgstr "Article views and downloads"
+
+msgid "plugins.generic.ojsbrMcp.tool.article_view_counts.description"
+msgstr "viewcounter: views and downloads shown to readers."
+
+msgid "plugins.generic.ojsbrMcp.tool.visitors_by_country"
+msgstr "Accesses by country"
+
+msgid "plugins.generic.ojsbrMcp.tool.visitors_by_country.description"
+msgstr "visitorMap: accesses per country in a period."
+
+msgid "plugins.generic.ojsbrMcp.tool.visitor_map_aggregate"
+msgstr "Update visitor map"
+
+msgid "plugins.generic.ojsbrMcp.tool.visitor_map_aggregate.description"
+msgstr "visitorMap: aggregate the access statistics now."
+
+msgid "plugins.generic.ojsbrMcp.tool.pluginInactive"
+msgstr "{$plugin} not on in this journal"
+
+msgid "plugins.generic.ojsbrMcp.tools.pluginsHelp"
+msgstr "Tools of OJSBR plugins work only in journals where the plugin is installed and on."

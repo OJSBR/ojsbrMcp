@@ -47,33 +47,40 @@ check('2f: the other credential keeps working after the revocation', not r[1]['i
 c3, t3 = credential('gestor', 'Somente A', 'jornala', 'all')
 r = tool(t3, 'list_submissions', {})
 ids = [i['submissionId'] for i in r[1]['data']['items']]
-check('3a: listing with credential A has only journal A submissions', 3 not in ids and set(ids) <= {1, 2}, ids)
-r = tool(t3, 'get_submission', {'submissionId': 3})
+b_ids = [i['submissionId'] for i in tool(t1, 'list_submissions', {'journal': 'jornalb'})[1]['data']['items']]
+check('3a: listing with credential A has only journal A submissions', ids and not set(ids) & set(b_ids), (ids, b_ids))
+B = b_ids[0]
+r = tool(t3, 'get_submission', {'submissionId': B})
 check('3b: submission of journal B by ID is not found through journal A', err(r) == 'not_found', r)
-r = tool(t3, 'get_submission', {'journal': 'jornalb', 'submissionId': 3})
+r = tool(t3, 'get_submission', {'journal': 'jornalb', 'submissionId': B})
 check('3c: journal B named explicitly is refused', err(r) == 'journal_not_allowed', r)
-r = tool(t3, 'get_submission', {'submissionId': 3}, endpoint='jornalb')
+r = tool(t3, 'get_submission', {'submissionId': B}, endpoint='jornalb')
 check('3d: journal B endpoint gives credential A no journal', err(r) in ('journal_required', 'journal_not_allowed'), r)
-r = tool(t1, 'get_submission', {'journal': 'jornala', 'submissionId': 3})
+r = tool(t1, 'get_submission', {'journal': 'jornala', 'submissionId': B})
 check('3e: a B submission ID with journal A is not found even for an A+B credential', err(r) == 'not_found', r)
 
-# 4. The account's own access decides (section editor assigned to A1 and A2 only after workflow_test).
+# 4. The account's own access decides: the section editor sees exactly the submissions they are assigned to.
 c4, t4 = credential('editor', 'Editor – leitura', 'jornala', 'read')
-r = tool(t4, 'list_submissions', {})
+all_a = [i['submissionId'] for i in tool(t1, 'list_submissions', {'journal': 'jornala', 'count': 100})[1]['data']['items']]
+assigned = sorted(sid for sid in all_a if any(p['userId'] == 3 and p['role'] == 'section_editor' for p in tool(t1, 'get_submission_workflow', {'journal': 'jornala', 'submissionId': sid})[1]['data']['participants']))
+r = tool(t4, 'list_submissions', {'count': 100})
 ids = sorted(i['submissionId'] for i in r[1]['data']['items'])
-check('4a: section editor lists only assigned submissions', ids == [1, 2], ids)
-# Remove the editor from submission 2 with the manager's credential, then the editor's next call fails.
-wf = tool(t1, 'get_submission_workflow', {'journal': 'jornala', 'submissionId': 2})[1]['data']
+check('4a: section editor lists only assigned submissions', ids == assigned and len(ids) < len(all_a), (ids, assigned))
+not_assigned = next(sid for sid in all_a if sid not in assigned)
+r = tool(t4, 'get_submission', {'submissionId': not_assigned})
+check('4a2: section editor cannot open an unassigned submission of the journal', err(r) == 'not_found', r)
+S2 = assigned[-1]
+wf = tool(t1, 'get_submission_workflow', {'journal': 'jornala', 'submissionId': S2})[1]['data']
 sa = next(p['stageAssignmentId'] for p in wf['participants'] if p['userId'] == 3)
-r = tool(t4, 'get_submission', {'submissionId': 2})
-check('4b: editor opens submission 2 while assigned', not r[1]['isError'], r)
-r = tool(t1, 'remove_participant', {'journal': 'jornala', 'submissionId': 2, 'stageAssignmentId': sa, 'confirm': True})
-check('4c: manager removes the editor from submission 2', not r[1]['isError'], r)
-r = tool(t4, 'get_submission', {'submissionId': 2})
+r = tool(t4, 'get_submission', {'submissionId': S2})
+check('4b: editor opens the submission while assigned', not r[1]['isError'], r)
+r = tool(t1, 'remove_participant', {'journal': 'jornala', 'submissionId': S2, 'stageAssignmentId': sa, 'confirm': True})
+check('4c: manager removes the editor from it', not r[1]['isError'], r)
+r = tool(t4, 'get_submission', {'submissionId': S2})
 check('4d: removing the assignment blocks the next call', err(r) == 'not_found', r)
 r = tool(t4, 'list_submissions', {})
-check('4e: the list follows (count before pagination)', r[1]['data']['itemsMax'] == 1, r[1]['data'])
-r = tool(t4, 'record_decision', {'submissionId': 1, 'decision': 'send_to_review'})
+check('4e: the list follows (count before pagination)', r[1]['data']['itemsMax'] == len(assigned) - 1, r[1]['data'])
+r = tool(t4, 'record_decision', {'submissionId': assigned[0], 'decision': 'send_to_review'})
 check('4f: read-only credential cannot call a write tool', err(r) == 'tool_not_allowed', r)
 admin('remove-role', 'editor', 'jornala', '17')
 r = tool(t4, 'list_submissions', {})

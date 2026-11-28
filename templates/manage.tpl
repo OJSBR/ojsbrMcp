@@ -129,10 +129,12 @@
 					{foreach from=$toolGroups key=category item=tools}
 						<div class="ojsbrMcp__toolGroup">
 							<h3>{translate key="plugins.generic.ojsbrMcp.category.$category"}</h3>
+							{if $category == "ojsbr"}<p class="ojsbrMcp__muted ojsbrMcp__small">{translate key="plugins.generic.ojsbrMcp.tools.pluginsHelp"}</p>{/if}
 							{foreach from=$tools item=tool}
 								<label class="ojsbrMcp__check ojsbrMcp__tool">
 									<input type="checkbox" name="tools[]" value="{$tool.name|escape}" data-write="{if $tool.write}1{else}0{/if}" {if $form}{if in_array($tool.name, $form.tools)}checked{/if}{elseif !$tool.write}checked{/if}>
 									<span><strong>{$tool.title|escape}</strong> <span class="ojsbrMcp__mono ojsbrMcp__muted">{$tool.name|escape}</span>
+									{if !$tool.pluginActive}<span class="ojsbrMcp__badge">{translate key="plugins.generic.ojsbrMcp.tool.pluginInactive" plugin=$tool.plugin|escape}</span>{/if}
 									{if $tool.write}<span class="ojsbrMcp__badge ojsbrMcp__badge--{if $tool.destructive}destructive{else}write{/if}">{if $tool.destructive}{translate key="plugins.generic.ojsbrMcp.tool.destructive"}{else}{translate key="plugins.generic.ojsbrMcp.tool.write"}{/if}</span>{/if}
 									<br><span class="ojsbrMcp__small">{$tool.description|escape}</span></span>
 								</label>

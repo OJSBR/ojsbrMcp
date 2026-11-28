@@ -27,7 +27,7 @@ class ToolRegistryTest extends PKPTestCase
     public function testNamesAreUniqueAndValid(): void
     {
         $tools = ToolRegistry::all();
-        $this->assertGreaterThanOrEqual(57, count($tools));
+        $this->assertGreaterThanOrEqual(100, count($tools));
         foreach ($tools as $name => $tool) {
             $this->assertSame($name, $tool->name);
             $this->assertMatchesRegularExpression('/^[a-z][a-z0-9_]{2,63}$/', $name);

@@ -98,7 +98,7 @@ class OjsbrMcpSeed extends \PKP\cliTool\CommandLineTool
         }
         $plugin->syncSiteEnabled();
 
-        $titles = ['jornala' => ['A1: Inteligência artificial na editoração científica', 'A2: Avaliação por pares aberta no Brasil', 'A3: Métricas alternativas em periódicos', 'A4: Dados abertos de pesquisa'], 'jornalb' => ['B1: Ciência aberta e periódicos de acesso aberto']];
+        $titles = ['jornala' => ['A1: Inteligência artificial na editoração científica', 'A2: Avaliação por pares aberta no Brasil', 'A3: Métricas alternativas em periódicos', 'A4: Dados abertos de pesquisa', 'A5: Integridade em pesquisa'], 'jornalb' => ['B1: Ciência aberta e periódicos de acesso aberto']];
         foreach ($titles as $path => $list) {
             $context = $journals[$path];
             $section = Repo::section()->getCollector()->filterByContextIds([$context->getId()])->getMany()->first();

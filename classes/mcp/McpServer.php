@@ -292,11 +292,23 @@ class McpServer
         }
         $tools = [];
         foreach (ToolRegistry::all() as $tool) {
-            if ($this->session->credential->allowsTool($tool->name) && array_intersect($tool->roles, $roles)) {
+            if ($this->session->credential->allowsTool($tool->name) && array_intersect($tool->roles, $roles)
+                && ($tool->plugin === null || $this->pluginOnInAnyJournal($tool->plugin))) {
                 $tools[] = $tool->toMcp($this->session->credential->confirmWrites);
             }
         }
         return $tools;
+    }
+
+    /** A bridged plugin is on in at least one journal of the session. */
+    protected function pluginOnInAnyJournal(string $folder): bool
+    {
+        foreach ($this->session->contexts() as $context) {
+            if (\APP\plugins\generic\ojsbrMcp\classes\tools\bridges\BridgeRegistry::pluginEnabled($folder, $context->getId())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     protected function callTool(array $params): array
@@ -341,6 +353,9 @@ class McpServer
                 $context = $ctx->context();
                 $entry['contextId'] = $context->getId();
                 $this->session->requireRoles($context, $tool->roles, "The tool {$tool->name}");
+                if ($tool->plugin !== null && !\APP\plugins\generic\ojsbrMcp\classes\tools\bridges\BridgeRegistry::pluginEnabled($tool->plugin, $context->getId())) {
+                    throw ToolError::invalid('plugin_not_enabled', "The tool {$tool->name} needs the plugin {$tool->plugin}, which is not installed or not on in this journal.");
+                }
             }
 
             $data = $ctx->asAgent(function () use ($tool, $ctx) {
@@ -363,6 +378,15 @@ class McpServer
             $entry['message'] = $e->getMessage();
             $result = $this->toolResult(['error' => $e->errorCode, 'message' => $e->getMessage()] + ($e->data ? ['details' => $e->data] : []), true);
         } catch (Throwable $e) {
+            if ($tool?->plugin !== null && str_contains($e->getMessage(), 'Base table or view not found')) {
+                $e = new ToolError('plugin_not_set_up', "The plugin {$tool->plugin} is installed but its tables are missing: turn it off and on again in the plugins list (or upgrade it) so it creates them.");
+                $entry['result'] = AuditLog::RESULT_ERROR;
+                $entry['errorCode'] = $e->errorCode;
+                $entry['message'] = $e->getMessage();
+                $result = $this->toolResult(['error' => $e->errorCode, 'message' => $e->getMessage()], true);
+                $this->finish($entry, $ctx, $started);
+                return $result;
+            }
             error_log('ojsbrMcp: tool ' . $name . ' failed: ' . $e);
             $entry['result'] = AuditLog::RESULT_ERROR;
             $entry['errorCode'] = 'exception';

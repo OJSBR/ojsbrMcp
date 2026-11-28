@@ -91,6 +91,15 @@ class SubmissionTools
                 self::getWorkflow(...),
             ),
             new ToolDefinition(
+                'check_submission_requirements',
+                'Check submission requirements',
+                'Run the checks OJS makes when a submission is submitted (required metadata, languages, files, contributors), including those added by plugins such as requiredAuthorMetadata and requiredMultilingualMetadata, and list what is missing. Editors may be exempt from some plugin rules.',
+                'submissions',
+                ['properties' => ['submissionId' => $submissionId], 'required' => ['submissionId']],
+                ToolRegistry::EDITORS,
+                self::checkRequirements(...),
+            ),
+            new ToolDefinition(
                 'get_submission_history',
                 'Activity log',
                 'The activity log of a submission (assignments, decisions, files, emails sent), newest first.',
@@ -314,6 +323,21 @@ class SubmissionTools
             'participants' => $participants,
             'workflowUrl' => Formatter::workflowUrl($context, $submission),
         ];
+    }
+
+    public static function checkRequirements(ToolContext $ctx, array $args): array
+    {
+        $submission = $ctx->submission();
+        // validateSubmit() refuses a submission that was already submitted before checking it:
+        // check a copy that looks unsubmitted (nothing is saved).
+        $copy = clone $submission;
+        $copy->setData('submissionProgress', 'review');
+        $errors = Repo::submission()->validateSubmit($copy, $ctx->context());
+        $messages = [];
+        array_walk_recursive($errors, function ($message, $key) use (&$messages) {
+            $messages[] = is_string($message) ? strip_tags($message) : json_encode($message);
+        });
+        return ['submissionId' => $submission->getId(), 'complete' => !$errors, 'problems' => $errors, 'messages' => array_values(array_unique($messages))];
     }
 
     public static function getHistory(ToolContext $ctx, array $args): array

@@ -243,6 +243,8 @@ class McpAccessHandler extends Handler
                 'description' => self::text("plugins.generic.ojsbrMcp.tool.{$t->name}.description", $t->description),
                 'write' => $t->write,
                 'destructive' => $t->destructive,
+                'plugin' => $t->plugin,
+                'pluginActive' => $t->plugin === null || \APP\plugins\generic\ojsbrMcp\classes\tools\bridges\BridgeRegistry::pluginEnabled($t->plugin, $context->getId()),
             ], $tools);
         }
 

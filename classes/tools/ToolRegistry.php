@@ -21,7 +21,7 @@ use PKP\security\Role;
 class ToolRegistry
 {
     /** Categories, in the order of the credential form. */
-    public const CATEGORIES = ['journal', 'submissions', 'workflow', 'review', 'discussions', 'publication', 'files', 'issues', 'dois', 'users', 'settings', 'payments', 'stats'];
+    public const CATEGORIES = ['journal', 'submissions', 'workflow', 'review', 'discussions', 'publication', 'files', 'issues', 'dois', 'users', 'settings', 'payments', 'stats', 'plugins', 'ojsbr'];
 
     /** Every editorial role (assistants included). */
     public const EDITORS = [Role::ROLE_ID_SITE_ADMIN, Role::ROLE_ID_MANAGER, Role::ROLE_ID_SUB_EDITOR, Role::ROLE_ID_ASSISTANT];
@@ -54,6 +54,8 @@ class ToolRegistry
                 SettingsTools::definitions(),
                 PaymentTools::definitions(),
                 StatsTools::definitions(),
+                PluginTools::definitions(),
+                bridges\BridgeRegistry::definitions(),
             );
             // Other plugins may add tools (ToolDefinition objects) or remove some.
             Hook::call('OjsbrMcp::tools', [&$tools]);

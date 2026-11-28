@@ -671,3 +671,321 @@ msgstr "Visitas y descargas"
 
 msgid "plugins.generic.ojsbrMcp.tool.get_publication_stats.description"
 msgstr "Visitas a resúmenes y descargas de galeradas."
+
+msgid "plugins.generic.ojsbrMcp.category.plugins"
+msgstr "Plugins"
+
+msgid "plugins.generic.ojsbrMcp.category.ojsbr"
+msgstr "Plugins OJSBR"
+
+msgid "plugins.generic.ojsbrMcp.tool.list_plugins"
+msgstr "Listar plugins"
+
+msgid "plugins.generic.ojsbrMcp.tool.list_plugins.description"
+msgstr "Plugins instalados, si cada uno está activo en la revista y sus herramientas MCP."
+
+msgid "plugins.generic.ojsbrMcp.tool.set_plugin_enabled"
+msgstr "Activar o desactivar plugin"
+
+msgid "plugins.generic.ojsbrMcp.tool.set_plugin_enabled.description"
+msgstr "Activar o desactivar un plugin en la revista."
+
+msgid "plugins.generic.ojsbrMcp.tool.get_plugin_settings"
+msgstr "Configuración del plugin"
+
+msgid "plugins.generic.ojsbrMcp.tool.get_plugin_settings.description"
+msgstr "La configuración de un plugin en la revista (secretos ocultos)."
+
+msgid "plugins.generic.ojsbrMcp.tool.update_plugin_settings"
+msgstr "Cambiar configuración del plugin"
+
+msgid "plugins.generic.ojsbrMcp.tool.update_plugin_settings.description"
+msgstr "Cambiar la configuración de un plugin (nunca secretos)."
+
+msgid "plugins.generic.ojsbrMcp.tool.set_active_theme"
+msgstr "Cambiar tema"
+
+msgid "plugins.generic.ojsbrMcp.tool.set_active_theme.description"
+msgstr "Cambiar el tema de la revista."
+
+msgid "plugins.generic.ojsbrMcp.tool.check_submission_requirements"
+msgstr "Verificar requisitos del envío"
+
+msgid "plugins.generic.ojsbrMcp.tool.check_submission_requirements.description"
+msgstr "Lo que le falta al envío (metadatos, idiomas, archivos, colaboradores), incluidas reglas de plugins."
+
+msgid "plugins.generic.ojsbrMcp.tool.blind_review_check"
+msgstr "Verificar anonimato de los archivos"
+
+msgid "plugins.generic.ojsbrMcp.tool.blind_review_check.description"
+msgstr "blindReviewGuard: encuentra lo que identifica a los autores en los archivos de evaluación, sin cambiarlos."
+
+msgid "plugins.generic.ojsbrMcp.tool.blind_review_history"
+msgstr "Historial de verificación de anonimato"
+
+msgid "plugins.generic.ojsbrMcp.tool.blind_review_history.description"
+msgstr "blindReviewGuard: hallazgos y limpiezas registrados en el envío."
+
+msgid "plugins.generic.ojsbrMcp.tool.article_citations"
+msgstr "Citas de un artículo"
+
+msgid "plugins.generic.ojsbrMcp.tool.article_citations.description"
+msgstr "citations: quién cita el artículo (Crossref, Scopus, Europe PMC)."
+
+msgid "plugins.generic.ojsbrMcp.tool.coauthors_sync"
+msgstr "Coautores como participantes"
+
+msgid "plugins.generic.ojsbrMcp.tool.coauthors_sync.description"
+msgstr "coAuthorParticipants: convierte a los coautores en participantes del flujo."
+
+msgid "plugins.generic.ojsbrMcp.tool.coauthors_log"
+msgstr "Registro de coautores"
+
+msgid "plugins.generic.ojsbrMcp.tool.coauthors_log.description"
+msgstr "coAuthorParticipants: cuentas, asignaciones y correos hechos para coautores."
+
+msgid "plugins.generic.ojsbrMcp.tool.coauthors_retry_emails"
+msgstr "Reenviar correos a coautores"
+
+msgid "plugins.generic.ojsbrMcp.tool.coauthors_retry_emails.description"
+msgstr "coAuthorParticipants: reenvía los correos que fallaron."
+
+msgid "plugins.generic.ojsbrMcp.tool.split_keywords"
+msgstr "Separar palabras clave pegadas"
+
+msgid "plugins.generic.ojsbrMcp.tool.split_keywords.description"
+msgstr "controlledVocabSplitter: separa en términos las palabras clave escritas en una línea."
+
+msgid "plugins.generic.ojsbrMcp.tool.conference_issue_event"
+msgstr "Datos del evento del número"
+
+msgid "plugins.generic.ojsbrMcp.tool.conference_issue_event.description"
+msgstr "crossrefConference: datos del evento de un número depositado como actas."
+
+msgid "plugins.generic.ojsbrMcp.tool.galley_doi_check"
+msgstr "DOI de las galeradas"
+
+msgid "plugins.generic.ojsbrMcp.tool.galley_doi_check.description"
+msgstr "crossrefGalleyDoi: qué galeradas se depositan con DOI propio."
+
+msgid "plugins.generic.ojsbrMcp.tool.custom_metadata_get"
+msgstr "Campos adicionales de metadatos"
+
+msgid "plugins.generic.ojsbrMcp.tool.custom_metadata_get.description"
+msgstr "customMetadata: los campos adicionales de la revista y sus valores."
+
+msgid "plugins.generic.ojsbrMcp.tool.custom_metadata_set"
+msgstr "Rellenar metadatos adicionales"
+
+msgid "plugins.generic.ojsbrMcp.tool.custom_metadata_set.description"
+msgstr "customMetadata: rellena campos adicionales de una versión."
+
+msgid "plugins.generic.ojsbrMcp.tool.most_read_articles"
+msgstr "Artículos más leídos"
+
+msgid "plugins.generic.ojsbrMcp.tool.most_read_articles.description"
+msgstr "mostRead: los artículos más leídos del período."
+
+msgid "plugins.generic.ojsbrMcp.tool.jats_galley"
+msgstr "Galerada JATS"
+
+msgid "plugins.generic.ojsbrMcp.tool.jats_galley.description"
+msgstr "ojsbrJatsViewer: verifica una galerada XML y renueva su visualización."
+
+msgid "plugins.generic.ojsbrMcp.tool.reviewer_link_audit"
+msgstr "Auditoría de enlaces de evaluador"
+
+msgid "plugins.generic.ojsbrMcp.tool.reviewer_link_audit.description"
+msgstr "ojsbrReviewerMagicLink: accesos con un clic y validez de los enlaces."
+
+msgid "plugins.generic.ojsbrMcp.tool.search_articles"
+msgstr "Buscar artículos publicados"
+
+msgid "plugins.generic.ojsbrMcp.tool.search_articles.description"
+msgstr "ojsbrSearch: búsqueda de texto completo y ordenada en los artículos publicados."
+
+msgid "plugins.generic.ojsbrMcp.tool.search_index_status"
+msgstr "Estado del índice de búsqueda"
+
+msgid "plugins.generic.ojsbrMcp.tool.search_index_status.description"
+msgstr "ojsbrSearch: estado del índice, artículos faltantes y últimas 24 horas."
+
+msgid "plugins.generic.ojsbrMcp.tool.search_index_rebuild"
+msgstr "Reconstruir índice de búsqueda"
+
+msgid "plugins.generic.ojsbrMcp.tool.search_index_rebuild.description"
+msgstr "ojsbrSearch: reconstruye el índice, indexa un artículo o limpia la caché."
+
+msgid "plugins.generic.ojsbrMcp.tool.service_orders_list"
+msgstr "Órdenes de servicio OJSBR"
+
+msgid "plugins.generic.ojsbrMcp.tool.service_orders_list.description"
+msgstr "ojsbrServices: las órdenes de marcado JATS de los envíos."
+
+msgid "plugins.generic.ojsbrMcp.tool.service_order_get"
+msgstr "Actualizar orden de servicio"
+
+msgid "plugins.generic.ojsbrMcp.tool.service_order_get.description"
+msgstr "ojsbrServices: consulta una orden en el conector OJSBR."
+
+msgid "plugins.generic.ojsbrMcp.tool.service_order_create"
+msgstr "Crear orden de servicio"
+
+msgid "plugins.generic.ojsbrMcp.tool.service_order_create.description"
+msgstr "ojsbrServices: crea una orden de marcado JATS (puede cobrarse)."
+
+msgid "plugins.generic.ojsbrMcp.tool.sitemap"
+msgstr "Sitemap"
+
+msgid "plugins.generic.ojsbrMcp.tool.sitemap.description"
+msgstr "ojsbrSitemap: estado y regeneración del sitemap."
+
+msgid "plugins.generic.ojsbrMcp.tool.set_submission_date"
+msgstr "Cambiar fecha de envío"
+
+msgid "plugins.generic.ojsbrMcp.tool.set_submission_date.description"
+msgstr "ojsbrSubmissionDate: corrige la fecha en que se envió."
+
+msgid "plugins.generic.ojsbrMcp.tool.queue_report_summary"
+msgstr "Informe de cola: totales"
+
+msgid "plugins.generic.ojsbrMcp.tool.queue_report_summary.description"
+msgstr "ojsbrSubmissionQueueReport: totales de las listas del panel y situaciones."
+
+msgid "plugins.generic.ojsbrMcp.tool.queue_report_rows"
+msgstr "Informe de cola: filas"
+
+msgid "plugins.generic.ojsbrMcp.tool.queue_report_rows.description"
+msgstr "ojsbrSubmissionQueueReport: envíos con editores, evaluadores y plazos."
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_list"
+msgstr "Listar boletines"
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_list.description"
+msgstr "Boletines y sus envíos."
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_get"
+msgstr "Leer boletín"
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_get.description"
+msgstr "Un boletín con público, contenidos y envíos."
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_save_draft"
+msgstr "Escribir borrador de boletín"
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_save_draft.description"
+msgstr "Crear o cambiar un borrador de boletín."
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_recipients"
+msgstr "Contar destinatarios"
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_recipients.description"
+msgstr "Cuántas personas alcanzaría el boletín."
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_send"
+msgstr "Enviar boletín"
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_send.description"
+msgstr "Iniciar el envío de un boletín (no se puede deshacer)."
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_cancel"
+msgstr "Cancelar boletín"
+
+msgid "plugins.generic.ojsbrMcp.tool.newsletter_cancel.description"
+msgstr "Cancelar un borrador o envío."
+
+msgid "plugins.generic.ojsbrMcp.tool.set_contributor_orcid"
+msgstr "Definir ORCID del colaborador"
+
+msgid "plugins.generic.ojsbrMcp.tool.set_contributor_orcid.description"
+msgstr "orcidManualEntry: indica un ORCID verificado para el colaborador."
+
+msgid "plugins.generic.ojsbrMcp.tool.preservation_status"
+msgstr "Preservación (PKP PN)"
+
+msgid "plugins.generic.ojsbrMcp.tool.preservation_status.description"
+msgstr "pln: preparación para preservación y depósitos."
+
+msgid "plugins.generic.ojsbrMcp.tool.preservation_reset_deposit"
+msgstr "Reenviar depósito"
+
+msgid "plugins.generic.ojsbrMcp.tool.preservation_reset_deposit.description"
+msgstr "pln: vuelve a poner un depósito en la cola."
+
+msgid "plugins.generic.ojsbrMcp.tool.articles_by_same_author"
+msgstr "Artículos del mismo autor"
+
+msgid "plugins.generic.ojsbrMcp.tool.articles_by_same_author.description"
+msgstr "recommendByAuthor: otros artículos de los autores de un artículo."
+
+msgid "plugins.generic.ojsbrMcp.tool.similar_articles"
+msgstr "Artículos similares"
+
+msgid "plugins.generic.ojsbrMcp.tool.similar_articles.description"
+msgstr "recommendBySimilarity: artículos similares, también para envíos en evaluación."
+
+msgid "plugins.generic.ojsbrMcp.tool.reviewer_directory_search"
+msgstr "Directorio de evaluadores"
+
+msgid "plugins.generic.ojsbrMcp.tool.reviewer_directory_search.description"
+msgstr "reviewerDirectory: evaluadores con carga, tasas y situación."
+
+msgid "plugins.generic.ojsbrMcp.tool.reviewer_roster"
+msgstr "Nómina de evaluadores"
+
+msgid "plugins.generic.ojsbrMcp.tool.reviewer_roster.description"
+msgstr "reviewerDirectory: evaluadores que completaron evaluaciones en un período o número."
+
+msgid "plugins.generic.ojsbrMcp.tool.reviewers_lattes"
+msgstr "Evaluadores y Lattes"
+
+msgid "plugins.generic.ojsbrMcp.tool.reviewers_lattes.description"
+msgstr "reviewerLattes: evaluadores con o sin currículo Lattes."
+
+msgid "plugins.generic.ojsbrMcp.tool.set_reviewer_lattes"
+msgstr "Definir enlace Lattes"
+
+msgid "plugins.generic.ojsbrMcp.tool.set_reviewer_lattes.description"
+msgstr "reviewerLattes: guarda un enlace Lattes validado."
+
+msgid "plugins.generic.ojsbrMcp.tool.reviewer_recommendation_options"
+msgstr "Opciones de recomendación"
+
+msgid "plugins.generic.ojsbrMcp.tool.reviewer_recommendation_options.description"
+msgstr "reviewerRecommendationManager: etiquetas de recomendación de la revista y uso."
+
+msgid "plugins.generic.ojsbrMcp.tool.share_buttons"
+msgstr "Botones para compartir"
+
+msgid "plugins.generic.ojsbrMcp.tool.share_buttons.description"
+msgstr "shariff: consultar o cambiar los botones para compartir."
+
+msgid "plugins.generic.ojsbrMcp.tool.editorial_team_text"
+msgstr "Página del equipo editorial"
+
+msgid "plugins.generic.ojsbrMcp.tool.editorial_team_text.description"
+msgstr "staticEditorialTeam: consultar o reemplazar el texto del equipo editorial."
+
+msgid "plugins.generic.ojsbrMcp.tool.article_view_counts"
+msgstr "Visitas y descargas de artículos"
+
+msgid "plugins.generic.ojsbrMcp.tool.article_view_counts.description"
+msgstr "viewcounter: visitas y descargas mostradas a los lectores."
+
+msgid "plugins.generic.ojsbrMcp.tool.visitors_by_country"
+msgstr "Accesos por país"
+
+msgid "plugins.generic.ojsbrMcp.tool.visitors_by_country.description"
+msgstr "visitorMap: accesos por país en un período."
+
+msgid "plugins.generic.ojsbrMcp.tool.visitor_map_aggregate"
+msgstr "Actualizar mapa de visitantes"
+
+msgid "plugins.generic.ojsbrMcp.tool.visitor_map_aggregate.description"
+msgstr "visitorMap: agrega las estadísticas de acceso ahora."
+
+msgid "plugins.generic.ojsbrMcp.tool.pluginInactive"
+msgstr "{$plugin} inactivo en esta revista"
+
+msgid "plugins.generic.ojsbrMcp.tools.pluginsHelp"
+msgstr "Las herramientas de plugins OJSBR solo funcionan en las revistas donde el plugin está instalado y activo."

@@ -1,13 +1,13 @@
 # OJSBR MCP — OJS plugin
 
 [![OJS](https://img.shields.io/badge/OJS-3.5-brightgreen)](https://pkp.sfu.ca/ojs/)
-[![Version](https://img.shields.io/badge/version-5.1.0.0-blue)](version.xml)
+[![Version](https://img.shields.io/badge/version-5.2.0.0-blue)](version.xml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-lightgrey)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-2025--11--25-purple)](https://modelcontextprotocol.io)
 
-**⬇️ Install package:** [OJS 3.5](https://github.com/OJSBR/ojsbrMcp/releases/download/5.1.0.0/ojsbrMcp-5.1.0.0.tar.gz) — or browse all [Releases](../../releases).
+**⬇️ Install package:** [OJS 3.5](https://github.com/OJSBR/ojsbrMcp/releases/download/5.2.0.0/ojsbrMcp-5.2.0.0.tar.gz) — or browse all [Releases](../../releases).
 
-A generic plugin for **Open Journal Systems (OJS) 3.5** that puts a **[Model Context Protocol](https://modelcontextprotocol.io) (MCP) server inside OJS**, so AI agents — **Codex, Claude Code, Cursor, VS Code, Gemini CLI, Claude Desktop** and any other MCP client — can do the work of a journal editor and manager through 57 tools: read the editorial dashboard, open submissions, take decisions, invite reviewers, talk to authors, edit metadata, publish, deposit DOIs, manage people, journal settings and payments.
+A generic plugin for **Open Journal Systems (OJS) 3.5** that puts a **[Model Context Protocol](https://modelcontextprotocol.io) (MCP) server inside OJS**, so AI agents — **Codex, Claude Code, Cursor, VS Code, Gemini CLI, Claude Desktop** and any other MCP client — can do the work of a journal editor and manager through 108 tools, including the other OJSBR plugins installed in the journal: read the editorial dashboard, open submissions, take decisions, invite reviewers, talk to authors, edit metadata, publish, deposit DOIs, manage people, journal settings and payments.
 
 - **One credential per agent**, as many as needed ("Codex – production", "Cloud – staging"…), each with **its own journals and its own tools**.
 - A credential **acts as the OJS account of the person who created it** and can only **narrow** what that account may do. The account's roles, assignments and state are read again **at every call**.
@@ -22,7 +22,7 @@ A generic plugin for **Open Journal Systems (OJS) 3.5** that puts a **[Model Con
 
 | Application | Branch | Plugin release | Tested on |
 |-------------|--------|----------------|-----------|
-| OJS 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 5.1.0.0 | OJS **3.5.0.6** (pkp-lib 3_5_0-6), PHP 8.3, MariaDB 11.4 |
+| OJS 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 5.2.0.0 | OJS **3.5.0.6** (pkp-lib 3_5_0-6), PHP 8.3, MariaDB 11.4 |
 
 The first number of the version names the OJS line (5 = OJS 3.5). OMP and OPS are not supported.
 
@@ -83,6 +83,7 @@ The first number of the version names the OJS line (5 = OJS 3.5). OMP and OPS ar
 | submissions | `list_submissions` |  | Submissions of a journal visible to the account, paginated. "view" gives exactly the lists of the editorial dashboard (e.g. needs-editor, reviews-overdue, revisions-submitted); the other filters narrow it. Returns itemsMax (total after filters) and items. |
 | submissions | `get_submission` |  | Editorial metadata of a submission: current version (title, abstract, keywords, authors, section, issue, license, DOI, galleys) and the list of its versions. |
 | submissions | `get_submission_workflow` |  | Where a submission is in the workflow: stage, status, review rounds, decisions taken, participants of each stage, the stages the account works on, and the decisions the account may record now. |
+| submissions | `check_submission_requirements` |  | Run the checks OJS makes when a submission is submitted (required metadata, languages, files, contributors), including those added by plugins such as requiredAuthorMetadata and requiredMultilingualMetadata, and list what is missing. Editors may be exempt from some plugin rules. |
 | submissions | `get_submission_history` |  | The activity log of a submission (assignments, decisions, files, emails sent), newest first. |
 | workflow | `record_decision` | ✎⚠ | Record an editorial decision on a submission (send to review, request revisions, accept, decline, send to production, recommendations...). The decision must belong to the current stage; get_submission_workflow lists the ones the account may take now. Sends the decision emails of the journal unless skipped, and copies the selected files to the next stage. |
 | workflow | `assign_participant` | ✎ | Assign a user to a submission in a user group (editor, section editor, copyeditor, layout editor, proofreader...) or change the options of an existing assignment. The user must belong to the user group, and the group must take part in the stage. Optionally sends the user a message (opens a discussion). |
@@ -135,6 +136,11 @@ The first number of the version names the OJS line (5 = OJS 3.5). OMP and OPS ar
 | payments | `set_publication_fee_status` | ✎ | Record the publication fee of a submission as paid, waived or unpaid (as the Payment tab of the workflow). Needs the publication fee to be on. |
 | stats | `get_editorial_stats` |  | Editorial activity of the journal in a period: submissions received, accepted, declined, published, days to first decision and to accept or decline, acceptance and rejection rates. |
 | stats | `get_publication_stats` |  | Views of abstracts and downloads of galleys in a period: the most read articles, or one article when submissionId is given. |
+| plugins | `list_plugins` |  | Installed plugins (generic, blocks, themes, import/export, DOI and payment...) with whether each is on in the journal, its version and description, and the MCP tools that work with it. |
+| plugins | `set_plugin_enabled` | ✎⚠ | Turn a plugin on or off in the journal, as the plugins list does. |
+| plugins | `get_plugin_settings` |  | The settings a plugin keeps for the journal (secrets are hidden), and the settings a plugin bridge documents. |
+| plugins | `update_plugin_settings` | ✎ | Change settings of a plugin for the journal: keys the plugin already uses (same type) or keys its bridge documents. Secrets cannot be set through MCP. |
+| plugins | `set_active_theme` | ✎⚠ | Change the theme of the journal (a theme plugin from list_plugins category themes). |
 
 Output fields are documented in each tool's description and are stable English names (`submissionId`, `stage` as a word, multilingual fields as `{locale: value}` maps). Other plugins can add or remove tools through the hook `OjsbrMcp::tools`.
 
@@ -149,6 +155,64 @@ With **confirmation** on (default), every ✎ tool first returns:
 ```
 
 Only the same call with `confirm=true` applies it. The preview runs OJS's own validation (e.g. `Repo::decision()->validate()`, `validatePublish()`), so it also tells what is missing. Clients such as Claude Code and Codex also ask the person before each tool call (tools carry `readOnlyHint`/`destructiveHint` annotations). Turning confirmation off is meant for supervised automation only.
+
+## OJSBR plugins
+
+The MCP server also uses the other OJSBR plugins installed in the journal:
+
+- **Any plugin** (`list_plugins`, `set_plugin_enabled`, `get_plugin_settings`, `update_plugin_settings`, `set_active_theme`): which plugins are installed and on, turning them on or off, their settings for the journal (blocks, viewers, themes and their options included). Secrets — passwords, tokens, keys, also inside JSON settings — are never shown and cannot be set through MCP; only keys the plugin already uses (same type) or keys documented for it can be written.
+- **Bridges** to the OJSBR plugins with data or actions of their own: their tools appear in `tools/list`, and run, only where the plugin is installed and on, and they call the plugin's own classes, so its rules, checks and emails apply. On the credential form they are grouped under *OJSBR plugins* and marked when the plugin is off in the journal.
+- **Documented settings** for the presentational plugins (metrics badges, Crossmark, keyword cloud, ORCID options, required metadata, coauthor alert, home HTML blocks, visitor map, the ojsbr and ojsbrAmplitude themes...) so an agent can set a key the plugin has not stored yet.
+
+| Plugin | Tool | | What it does |
+|---|---|---|---|
+| [blindReviewGuard](https://github.com/OJSBR/blindReviewGuard) | `blind_review_check` |  | scan the review files of a submission (or one file) for anything that identifies the authors, with the journal's checks. Read-only: no file is changed. |
+| [blindReviewGuard](https://github.com/OJSBR/blindReviewGuard) | `blind_review_history` |  | the findings and cleanings the plugin recorded in the activity log of a submission. |
+| [citations](https://github.com/OJSBR/citations) | `article_citations` |  | the number of citations and the citing works of an article (by submissionId or DOI), from Crossref Cited-by, Scopus and Europe PMC as configured for the journal. |
+| [coAuthorParticipants](https://github.com/OJSBR/coAuthorParticipants) | `coauthors_sync` | ✎ | make the co-authors of a submission participants of its workflow (finds or creates accounts, enrols them as authors, assigns them, emails them). dryRun=true reports what would happen. |
+| [coAuthorParticipants](https://github.com/OJSBR/coAuthorParticipants) | `coauthors_log` |  | what the plugin did for the co-authors of a submission (or of the journal): account created, assignment, email status and errors. |
+| [coAuthorParticipants](https://github.com/OJSBR/coAuthorParticipants) | `coauthors_retry_emails` | ✎ | send again the co-author emails that failed (of a submission or of the journal). |
+| [controlledVocabSplitter](https://github.com/OJSBR/controlledVocabSplitter) | `split_keywords` | ✎ | split keywords, subjects, disciplines and agencies typed as one line ("a; b; c") into separate terms in a version of a submission, with the journal's separators. The preview shows before and after. |
+| [crossrefConference](https://github.com/OJSBR/crossrefConference) | `conference_issue_event` | ✎ | read or set the event data of an issue deposited as proceedings (conferenceAcronym, conferenceNumber, conferenceTheme, and when the TIB conference plugin is off: conferenceDateBegin, conferenceDateEnd, conferencePlaceStreet, conferencePlaceCity, conferencePlaceCountry, conferenceOnline). |
+| [crossrefGalleyDoi](https://github.com/OJSBR/crossrefGalleyDoi) | `galley_doi_check` |  | for each galley of a submission, its DOI and whether it will be deposited as a component (or why not: no DOI, no title). |
+| [customMetadata](https://github.com/OJSBR/customMetadata) | `custom_metadata_get` |  | the extra metadata fields of the journal (key, label, type, multilingual, editors only) and, with submissionId, their values on a version. |
+| [customMetadata](https://github.com/OJSBR/customMetadata) | `custom_metadata_set` | ✎ | set extra metadata fields on an unpublished version (values: key => text, or key => {locale: text} for multilingual fields). |
+| [mostRead](https://github.com/OJSBR/mostRead) | `most_read_articles` |  | the most read articles of the journal in the block's period (file downloads), as the sidebar block lists them. "refresh" clears the block's cache first. |
+| [ojs-ojsbr-newsletter](https://github.com/OJSBR/ojs-ojsbr-newsletter) | `newsletter_list` |  | newsletters of the journal (draft, sending, done, cancelled) and their sends with counters (sent, failed, pending, unsubscribed). |
+| [ojs-ojsbr-newsletter](https://github.com/OJSBR/ojs-ojsbr-newsletter) | `newsletter_get` |  | a newsletter with its audience, filters, contents per language and sends. |
+| [ojs-ojsbr-newsletter](https://github.com/OJSBR/ojs-ojsbr-newsletter) | `newsletter_save_draft` | ✎ | create or change a draft: internal title, audience (role ids, or allEligible), filters, and contents per locale (subject, html, text, senderName, replyTo). |
+| [ojs-ojsbr-newsletter](https://github.com/OJSBR/ojs-ojsbr-newsletter) | `newsletter_recipients` |  | how many people a newsletter would reach now (unsubscribed and suppressed addresses left out), with a sample. |
+| [ojs-ojsbr-newsletter](https://github.com/OJSBR/ojs-ojsbr-newsletter) | `newsletter_send` | ✎⚠ | start sending a draft to its audience (first batch now, the rest by the plugin's queue). Cannot be undone. |
+| [ojs-ojsbr-newsletter](https://github.com/OJSBR/ojs-ojsbr-newsletter) | `newsletter_cancel` | ✎⚠ | cancel a draft or a send in progress. |
+| [ojsbrJatsViewer](https://github.com/OJSBR/ojsbrJatsViewer) | `jats_galley` | ✎ | check an XML galley (valid JATS for the viewer, main language and translations found); clearCache=true makes the viewer render it again. |
+| [ojsbrReviewerMagicLink](https://github.com/OJSBR/ojsbrReviewerMagicLink) | `reviewer_link_audit` |  | recent one-click reviewer logins (reviewer, review assignment, date, IP, browser) and mail-scanner requests ignored; with reviewAssignmentId, that link's validity and uses. |
+| [ojsbrSearch](https://github.com/OJSBR/ojsbrSearch) | `search_articles` |  | search the published articles of the journal (titles, abstracts, authors, keywords, subjects), ranked by relevance, accent-insensitive, with AND/OR/NOT and "phrases". |
+| [ojsbrSearch](https://github.com/OJSBR/ojsbrSearch) | `search_index_status` |  | whether the index is ready or being built, how many published articles it holds against the journal's total, articles missing from it, and the last 24 hours (searches, cache hits, slow, refused, failed). |
+| [ojsbrSearch](https://github.com/OJSBR/ojsbrSearch) | `search_index_rebuild` | ✎ | rebuild the index of the journal (scheduled and run by the plugin's task), or index one article now (submissionId), or clear the result cache (clearCache). |
+| [ojsbrServices](https://github.com/OJSBR/ojsbrServices) | `service_orders_list` |  | the OJSBR service orders (JATS XML markup) of the journal's submissions as last recorded: order number, production and payment situation, missing credit, upload errors, galleys applied; and whether the connector is configured. |
+| [ojsbrServices](https://github.com/OJSBR/ojsbrServices) | `service_order_get` |  | ask the OJSBR connector for an order (signed answer) and update what is recorded for its submissions. |
+| [ojsbrServices](https://github.com/OJSBR/ojsbrServices) | `service_order_create` | ✎⚠ | create an OJSBR service order (JATS XML markup) for submissions, sending their files, as the plugin's page does. The order may be billed. |
+| [ojsbrSitemap](https://github.com/OJSBR/ojsbrSitemap) | `sitemap` | ✎ | whether the sitemap of each language is up to date and how many addresses it lists; regenerate=true rebuilds it now. |
+| [ojsbrSubmissionDate](https://github.com/OJSBR/ojsbrSubmissionDate) | `set_submission_date` | ✎ | correct the date a submission was submitted (YYYY-MM-DD; the time is kept, future dates are refused; the change is logged). |
+| [ojsbrSubmissionQueueReport](https://github.com/OJSBR/ojsbrSubmissionQueueReport) | `queue_report_summary` |  | the totals of every dashboard list and of each main situation (which add up to the total), for the filters given. |
+| [ojsbrSubmissionQueueReport](https://github.com/OJSBR/ojsbrSubmissionQueueReport) | `queue_report_rows` |  | a page (30) of the report table: main situation, lists, stage, editors, current round with reviewers and deadlines, last decision, days without activity. |
+| [orcidManualEntry](https://github.com/OJSBR/orcidManualEntry) | `set_contributor_orcid` | ✎ | set the ORCID iD of a contributor of an unpublished version (checked with the ORCID checksum and saved as https://orcid.org/...). Not an authenticated ORCID. |
+| [pln](https://github.com/OJSBR/pln) | `preservation_status` |  | whether the journal can preserve its content in the PKP Preservation Network (terms agreed, network accepting, ISSN) and its deposits with state, dates and errors. |
+| [pln](https://github.com/OJSBR/pln) | `preservation_reset_deposit` | ✎ | queue a deposit to be packaged and sent again (as the reset button of the status page). |
+| [recommendByAuthor](https://github.com/OJSBR/recommendByAuthor) | `articles_by_same_author` |  | other published articles of the journal by the authors of an article (matched by normalised name or ORCID), as listed on the article page. |
+| [recommendBySimilarity](https://github.com/OJSBR/recommendBySimilarity) | `similar_articles` |  | published articles of the journal similar to an article (any submission, also one in review: live=true), with the terms used, as the plugin computes them. |
+| [reviewerDirectory](https://github.com/OJSBR/reviewerDirectory) | `reviewer_directory_search` |  | reviewers of the journal with situation (overdue, busy, reviewing, recent, idle, new), active and completed reviews, acceptance and on-time rates, average days, rating, interests, ORCID, country. Filters and sorting as on the directory page; 30 per page. |
+| [reviewerDirectory](https://github.com/OJSBR/reviewerDirectory) | `reviewer_roster` |  | the reviewers who completed reviews in a period or for an issue (the roster, "nominata", journals publish to thank them), with how many reviews each. |
+| [reviewerLattes](https://github.com/OJSBR/reviewerLattes) | `reviewers_lattes` |  | reviewers of the journal with their Lattes CV link, or only those without one (missingOnly). |
+| [reviewerLattes](https://github.com/OJSBR/reviewerLattes) | `set_reviewer_lattes` | ✎ | save the Lattes CV of a user (16-digit Lattes ID, K-ID or URL), validated and normalised as the plugin does. |
+| [reviewerRecommendationManager](https://github.com/OJSBR/reviewerRecommendationManager) | `reviewer_recommendation_options` |  | the recommendations reviewers of this journal can choose, with the journal's labels, order, which are off, and how many reviews used each. |
+| [shariff](https://github.com/OJSBR/shariff) | `share_buttons` | ✎ | read or change the share buttons of the journal: shariffServicesSelected: List of services: twitter, facebook, linkedin, mail, whatsapp, telegram... shariffThemeSelected: standard, grey or white. shariffPositionSelected: submission, footer or sidebar. shariffOrientationSelected: horizontal or vertical. shariffEnableWCAG: Accessible markup (true/false). shariffShowBlockHeading: Heading in the block (true/false). shariffPublicationSharingLink: publicationUrl or doiUrl. |
+| [staticEditorialTeam](https://github.com/OJSBR/staticEditorialTeam) | `editorial_team_text` | ✎ | read or replace the static editorial team text of the journal (HTML per locale), shown on the masthead page by the plugin. |
+| [viewcounter](https://github.com/OJSBR/viewcounter) | `article_view_counts` |  | abstract views and galley downloads of published articles, the numbers the plugin shows to readers. |
+| [visitorMap](https://github.com/OJSBR/visitorMap) | `visitors_by_country` |  | accesses to the journal per country in a period, total or unique, with the plugin's scraper filter applied unless clean=false. |
+| [visitorMap](https://github.com/OJSBR/visitorMap) | `visitor_map_aggregate` | ✎ | run the aggregation of the access statistics now (it also runs every hour). |
+
+`check_submission_requirements` (core tool) also runs the rules of **requiredAuthorMetadata** and **requiredMultilingualMetadata**. OMP-only plugins (assignEditorGeneral, audioPlayer, pdfFlipbook, volumeEditorField, the OMP crossref) and ojsbrWebhook (OJS 3.4 only) have no bridge.
 
 ## Audit log
 
@@ -287,7 +351,7 @@ Publishing, declining and sending emails already exist as tools and always go th
 
 ## Resumo em português
 
-Plugin genérico para **OJS 3.5** que oferece um **servidor MCP dentro do OJS**: agentes de IA (Codex, Claude Code, Cursor, VS Code, Gemini CLI, Claude Desktop) fazem o trabalho do editor e do gestor por 57 ferramentas — painel editorial, submissões, decisões, avaliadores, discussões, metadados, arquivos, edições, publicação, DOIs (atribuição e depósito), usuários (convites, papéis, contas), configurações e seções da revista, pagamentos e taxa de publicação. Respostas em SSE com progresso para clientes que aceitam `text/event-stream`.
+Plugin genérico para **OJS 3.5** que oferece um **servidor MCP dentro do OJS**: agentes de IA (Codex, Claude Code, Cursor, VS Code, Gemini CLI, Claude Desktop) fazem o trabalho do editor e do gestor por 108 ferramentas, incluindo os outros plugins OJSBR instalados na revista — painel editorial, submissões, decisões, avaliadores, discussões, metadados, arquivos, edições, publicação, DOIs (atribuição e depósito), usuários (convites, papéis, contas), configurações e seções da revista, pagamentos e taxa de publicação. Respostas em SSE com progresso para clientes que aceitam `text/event-stream`.
 
 - **Uma credencial por agente**, quantas forem necessárias, cada uma com **suas revistas e suas ferramentas**; age como a **conta de quem a criou** e só **restringe** o que essa conta pode fazer — papéis, designações e situação da conta são relidos **a cada chamada** (perder o acesso, o papel ou ter a conta desativada vale já na chamada seguinte).
 - **Token** (256 bits) mostrado **uma única vez**; só o hash SHA-256 fica no banco; **revogação imediata**, só da credencial revogada.

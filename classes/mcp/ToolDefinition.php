@@ -35,6 +35,8 @@ class ToolDefinition
         public bool $write = false,
         public bool $destructive = false,
         public bool $needsJournal = true,
+        /** Folder of the plugin the tool works with (bridges): the tool exists only where it is on. */
+        public ?string $plugin = null,
     ) {
     }
 
