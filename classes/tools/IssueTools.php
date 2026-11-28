@@ -244,6 +244,7 @@ class IssueTools
                     }
                     Repo::publication()->publish($publication);
                     event(new MetadataChanged($submission));
+                    $ctx->progress(count(array_filter($articles, fn ($a) => $a['submissionId'] <= $submission->getId())), count($articles), "Published submission {$submission->getId()}");
                 }
             }
         }

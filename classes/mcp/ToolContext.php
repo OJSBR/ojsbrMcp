@@ -36,6 +36,9 @@ class ToolContext
     /** Values core code reads through $request->getUserVar() while the tool runs. */
     public array $requestVars = [];
 
+    /** Sends a progress notification to the client while the tool runs (SSE responses only). */
+    public ?\Closure $progressSink = null;
+
     public function __construct(
         public readonly AgentSession $session,
         public readonly ToolDefinition $tool,
@@ -93,6 +96,17 @@ class ToolContext
     {
         $value = $this->arg($name);
         return $value === null ? $default : filter_var($value, FILTER_VALIDATE_BOOLEAN);
+    }
+
+    /**
+     * Report progress of a long tool. On a streamed (SSE) response with a progressToken this
+     * reaches the client at once as notifications/progress; otherwise it is ignored.
+     */
+    public function progress(float $done, ?float $total = null, ?string $message = null): void
+    {
+        if ($this->progressSink) {
+            ($this->progressSink)($done, $total, $message);
+        }
     }
 
     /** The journal of the call (resolved once). */

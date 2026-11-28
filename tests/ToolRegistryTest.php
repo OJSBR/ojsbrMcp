@@ -27,7 +27,7 @@ class ToolRegistryTest extends PKPTestCase
     public function testNamesAreUniqueAndValid(): void
     {
         $tools = ToolRegistry::all();
-        $this->assertGreaterThanOrEqual(39, count($tools));
+        $this->assertGreaterThanOrEqual(57, count($tools));
         foreach ($tools as $name => $tool) {
             $this->assertSame($name, $tool->name);
             $this->assertMatchesRegularExpression('/^[a-z][a-z0-9_]{2,63}$/', $name);
@@ -57,6 +57,13 @@ class ToolRegistryTest extends PKPTestCase
         }
     }
 
+    public function testManagerOnlyToolsAreForManagers(): void
+    {
+        foreach (['invite_user', 'assign_user_roles', 'remove_user_roles', 'set_user_status', 'update_user', 'update_journal_settings', 'create_section', 'update_payment_settings', 'deposit_dois', 'assign_dois', 'mark_dois', 'publish_issue'] as $name) {
+            $this->assertSame(ToolRegistry::MANAGERS, ToolRegistry::get($name)->roles, $name);
+        }
+    }
+
     public function testReadOnlyPresetHoldsNoWriteTool(): void
     {
         foreach (ToolRegistry::readOnlyNames() as $name) {
@@ -67,7 +74,8 @@ class ToolRegistryTest extends PKPTestCase
 
     public function testEditorialCoreIsThere(): void
     {
-        foreach (['list_submissions', 'get_submission', 'get_submission_workflow', 'record_decision', 'assign_participant', 'assign_reviewer', 'create_discussion', 'publish_publication', 'publish_issue'] as $name) {
+        foreach (['list_submissions', 'get_submission', 'get_submission_workflow', 'record_decision', 'assign_participant', 'assign_reviewer', 'create_discussion', 'publish_publication', 'publish_issue',
+            'invite_user', 'update_journal_settings', 'set_publication_fee_status', 'deposit_dois', 'list_payments'] as $name) {
             $this->assertNotNull(ToolRegistry::get($name), $name);
         }
     }

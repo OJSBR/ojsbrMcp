@@ -85,6 +85,7 @@ class WorkflowTools
                 'template' => ['type' => 'string', 'description' => 'Email template key (one of the step\'s templates in the preview).'],
                 'subject' => ['type' => 'string'],
                 'body' => ['type' => 'string', 'description' => 'HTML. Template variables such as {$recipientName} are filled when sending.'],
+                'recipients' => ['type' => 'array', 'items' => ['type' => 'integer'], 'description' => 'User IDs, only for steps whose recipients can change (e.g. notifyReviewers); default all.'],
             ],
         ];
         return [
@@ -225,20 +226,37 @@ class WorkflowTools
                 $subject = (string) ($override['subject'] ?? Formatter::localized($templates[$key]['subject'] ?? null, $locale) ?? '');
                 $body = (string) ($override['body'] ?? Formatter::localized($templates[$key]['body'] ?? null, $locale) ?? '');
                 $recipients = array_map(fn ($option) => (int) $option['value'], $step->recipientOptions);
+                if (isset($override['recipients']) && is_array($override['recipients'])) {
+                    if (!$step->canChangeRecipients) {
+                        throw ToolError::invalid('fixed_recipients', "The recipients of the email {$step->id} cannot be changed.");
+                    }
+                    $chosen = array_values(array_unique(array_map(intval(...), $override['recipients'])));
+                    if ($unknown = array_diff($chosen, $recipients)) {
+                        throw ToolError::invalid('invalid_recipients', "Not possible recipients of {$step->id}: " . implode(', ', $unknown) . '.');
+                    }
+                    $recipients = $chosen;
+                }
+                $names = [];
+                foreach ($step->recipientOptions as $option) {
+                    if (in_array((int) $option['value'], $recipients, true)) {
+                        $names[] = $option['label'];
+                    }
+                }
 
                 $plan['emails'][] = [
                     'step' => $step->id,
                     'name' => $step->name,
                     'send' => $send,
                     'canSkip' => (bool) $step->canSkip,
-                    'recipients' => array_map(fn ($option) => $option['label'], $step->recipientOptions),
+                    'recipients' => $names,
+                    'canChangeRecipients' => (bool) $step->canChangeRecipients,
                     'template' => $key,
                     'availableTemplates' => array_keys($templates),
                     'subject' => $subject,
                     'body' => $body,
                 ];
                 if ($send && $recipients) {
-                    $actions[] = ['id' => $step->id, 'to' => $recipients, 'subject' => $subject, 'body' => $body, 'locale' => $locale, 'attachments' => []];
+                    $actions[] = ['id' => $step->id, 'recipients' => $recipients, 'subject' => $subject, 'body' => $body, 'locale' => $locale, 'attachments' => []];
                 }
             } elseif ($step->type === 'promoteFiles') {
                 $files = [];

@@ -48,6 +48,8 @@ iid = issue and issue.get("issueId")
 pdf = base64.b64encode(b"%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF\n").decode()
 step("create_galley", {"submissionId": SID, "label": "PDF", "fileName": "artigo.pdf", "contentBase64": pdf})
 step("upload_submission_file", {"submissionId": SID, "fileStage": "production_ready", "fileName": "pronto.txt", "contentBase64": base64.b64encode(b"pronto").decode(), "genreId": 1})
+fee = tool(T, "set_publication_fee_status", {"journal": J, "submissionId": SID, "status": "waived", "confirm": True})[1]
+print("ok   set_publication_fee_status " + json.dumps(fee["data"], ensure_ascii=False)[:120])  # waived, or the fee is off
 step("publish_publication", {"submissionId": SID, "issueId": iid})
 step("get_issue", {"issueId": iid}, confirm=False)
 step("publish_issue", {"issueId": iid})

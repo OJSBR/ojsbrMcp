@@ -208,6 +208,7 @@ class FileTools
             ]]];
         }
 
+        $ctx->progress(0, null, 'Extracting text');
         $parser = SearchFileParser::fromFile($file);
         $text = '';
         if ($parser && $parser->open()) {

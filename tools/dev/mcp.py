@@ -2,6 +2,7 @@
 """Tiny MCP client for tests: python3 tools/dev/mcp.py <token> <method> [json-params] [--journal-endpoint path]"""
 import json, os, sys, urllib.request, urllib.error
 
+LAST_EVENTS = []
 BASE = os.environ.get('OJS_BASE', 'http://localhost:8090/index.php')
 
 def call(token, method, params=None, endpoint='index', notify=False, raw_headers=None):
@@ -18,6 +19,11 @@ def call(token, method, params=None, endpoint='index', notify=False, raw_headers
     try:
         with urllib.request.urlopen(req) as r:
             text = r.read().decode()
+            if 'text/event-stream' in (r.headers.get('Content-Type') or ''):
+                events = [json.loads(line[6:]) for line in text.splitlines() if line.startswith('data: ')]
+                LAST_EVENTS[:] = events
+                responses = [e for e in events if 'id' in e]
+                return r.status, (responses[-1] if responses else None)
             return r.status, (json.loads(text) if text else None)
     except urllib.error.HTTPError as e:
         text = e.read().decode()

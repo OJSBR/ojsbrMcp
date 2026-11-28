@@ -28,6 +28,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 use PKP\context\Context;
 use Throwable;
 
@@ -52,7 +53,7 @@ class McpServer
         $this->audit = new AuditLog();
     }
 
-    public function handle(Request $request): JsonResponse|Response
+    public function handle(Request $request): JsonResponse|Response|StreamedResponse
     {
         $this->ip = Application::get()->getRequest()->getRemoteAddr();
         $this->userAgent = (string) $request->header('User-Agent', '');
@@ -69,6 +70,12 @@ class McpServer
             return $this->json($this->error(null, self::PARSE_ERROR, 'Parse error: the body must be a JSON-RPC 2.0 message.'), Response::HTTP_BAD_REQUEST);
         }
 
+        // A single request from a client that accepts an event stream: answered as SSE, with the
+        // tool's progress notifications sent while it runs, then the response.
+        if (!array_is_list($message) && isset($message['id'], $message['method']) && self::acceptsEventStream($request)) {
+            return $this->stream($message);
+        }
+
         $isBatch = array_is_list($message);
         $responses = [];
         foreach ($isBatch ? $message : [$message] as $item) {
@@ -83,6 +90,56 @@ class McpServer
             return response('', Response::HTTP_ACCEPTED);
         }
         return $this->json($isBatch ? $responses : $responses[0]);
+    }
+
+    public static function acceptsEventStream(Request $request): bool
+    {
+        return str_contains(strtolower((string) $request->header('Accept', '')), 'text/event-stream');
+    }
+
+    /** Progress token the client sent with the request (params._meta.progressToken). */
+    protected ?string $progressToken = null;
+
+    /** @var null|\Closure(array): void */
+    protected ?\Closure $emit = null;
+
+    /** Answer one request as a Server-Sent Events stream (Streamable HTTP transport). */
+    protected function stream(array $message): StreamedResponse
+    {
+        $token = $message['params']['_meta']['progressToken'] ?? null;
+        $this->progressToken = is_string($token) || is_int($token) ? (string) $token : null;
+        return new StreamedResponse(function () use ($message) {
+            while (ob_get_level() > 0) {
+                ob_end_flush();
+            }
+            $this->emit = function (array $payload): void {
+                echo "event: message\n";
+                echo 'data: ' . json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_INVALID_UTF8_SUBSTITUTE) . "\n\n";
+                flush();
+            };
+            $response = $this->dispatch($message);
+            if ($response !== null) {
+                ($this->emit)($response);
+            }
+        }, Response::HTTP_OK, [
+            'Content-Type' => 'text/event-stream',
+            'Cache-Control' => 'no-cache, no-transform',
+            'X-Accel-Buffering' => 'no',
+        ]);
+    }
+
+    /** notifications/progress for the request being streamed. */
+    protected function sendProgress(float $done, ?float $total, ?string $message): void
+    {
+        if (!$this->emit || $this->progressToken === null) {
+            return;
+        }
+        ($this->emit)(['jsonrpc' => '2.0', 'method' => 'notifications/progress', 'params' => array_filter([
+            'progressToken' => is_numeric($this->progressToken) ? (int) $this->progressToken : $this->progressToken,
+            'progress' => $done,
+            'total' => $total,
+            'message' => $message !== null ? mb_substr($message, 0, 200) : null,
+        ], fn ($v) => $v !== null)]);
     }
 
     /** The token of the request: Authorization: Bearer, or the X-MCP-Token header for hosts that strip Authorization. */
@@ -253,6 +310,10 @@ class McpServer
         $credential = $this->session->credential;
         $tool = ToolRegistry::get($name);
         $ctx = $tool ? new ToolContext($this->session, $tool, $args, $this->plugin) : null;
+        if ($ctx && $this->emit && $this->progressToken !== null) {
+            $ctx->progressSink = $this->sendProgress(...);
+            $ctx->progress(0, null, "Running {$tool->name}");
+        }
 
         $entry = [
             'event' => AuditLog::EVENT_TOOL,

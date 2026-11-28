@@ -44,6 +44,13 @@ class McpServerTest extends PKPTestCase
         $this->assertNull(McpServer::tokenOf($this->request([])));
     }
 
+    public function testEventStreamIsChosenFromTheAcceptHeader(): void
+    {
+        $this->assertTrue(McpServer::acceptsEventStream($this->request(['Accept' => 'application/json, text/event-stream'])));
+        $this->assertFalse(McpServer::acceptsEventStream($this->request(['Accept' => 'application/json'])));
+        $this->assertFalse(McpServer::acceptsEventStream($this->request([])));
+    }
+
     public function testSupportedProtocolVersionsAreNewestFirst(): void
     {
         $versions = McpServer::PROTOCOL_VERSIONS;

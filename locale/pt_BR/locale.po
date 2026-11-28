@@ -320,3 +320,354 @@ msgstr "Configurações do site: {$rate} chamadas por minuto por credencial, arq
 
 msgid "plugins.generic.ojsbrMcp.settingsSaved"
 msgstr "Configurações salvas."
+
+msgid "plugins.generic.ojsbrMcp.category.dois"
+msgstr "DOIs"
+
+msgid "plugins.generic.ojsbrMcp.category.settings"
+msgstr "Configurações da revista"
+
+msgid "plugins.generic.ojsbrMcp.category.payments"
+msgstr "Pagamentos"
+
+msgid "plugins.generic.ojsbrMcp.tool.list_journals"
+msgstr "Listar revistas"
+
+msgid "plugins.generic.ojsbrMcp.tool.list_journals.description"
+msgstr "Revistas que a credencial pode usar e os papéis da conta em cada uma."
+
+msgid "plugins.generic.ojsbrMcp.tool.get_journal"
+msgstr "Visão geral da revista"
+
+msgid "plugins.generic.ojsbrMcp.tool.get_journal.description"
+msgstr "Seções, grupos de usuários, tipos de arquivo, padrões de avaliação e idiomas."
+
+msgid "plugins.generic.ojsbrMcp.tool.list_submissions"
+msgstr "Listar submissões"
+
+msgid "plugins.generic.ojsbrMcp.tool.list_submissions.description"
+msgstr "As listas do painel editorial, com filtros e paginação."
+
+msgid "plugins.generic.ojsbrMcp.tool.get_submission"
+msgstr "Metadados da submissão"
+
+msgid "plugins.generic.ojsbrMcp.tool.get_submission.description"
+msgstr "Título, resumo, palavras-chave, autores, seção, edição, licença, DOI e versões."
+
+msgid "plugins.generic.ojsbrMcp.tool.get_submission_workflow"
+msgstr "Situação no fluxo"
+
+msgid "plugins.generic.ojsbrMcp.tool.get_submission_workflow.description"
+msgstr "Etapa, rodadas, decisões tomadas, participantes e decisões disponíveis agora."
+
+msgid "plugins.generic.ojsbrMcp.tool.get_submission_history"
+msgstr "Histórico de atividades"
+
+msgid "plugins.generic.ojsbrMcp.tool.get_submission_history.description"
+msgstr "O histórico de atividades da submissão."
+
+msgid "plugins.generic.ojsbrMcp.tool.record_decision"
+msgstr "Registrar decisão"
+
+msgid "plugins.generic.ojsbrMcp.tool.record_decision.description"
+msgstr "Enviar para avaliação, solicitar modificações, aceitar, rejeitar, enviar para produção, recomendar; envia os e-mails da decisão."
+
+msgid "plugins.generic.ojsbrMcp.tool.assign_participant"
+msgstr "Designar participante"
+
+msgid "plugins.generic.ojsbrMcp.tool.assign_participant.description"
+msgstr "Designar editores, revisores de texto, diagramadores e outros para a submissão."
+
+msgid "plugins.generic.ojsbrMcp.tool.remove_participant"
+msgstr "Remover participante"
+
+msgid "plugins.generic.ojsbrMcp.tool.remove_participant.description"
+msgstr "Remover um participante da submissão."
+
+msgid "plugins.generic.ojsbrMcp.tool.list_reviews"
+msgstr "Listar avaliações"
+
+msgid "plugins.generic.ojsbrMcp.tool.list_reviews.description"
+msgstr "Rodadas e avaliadores, com situação, prazos e recomendações."
+
+msgid "plugins.generic.ojsbrMcp.tool.get_review"
+msgstr "Ler parecer"
+
+msgid "plugins.generic.ojsbrMcp.tool.get_review.description"
+msgstr "Comentários, respostas do formulário e arquivos de um parecer."
+
+msgid "plugins.generic.ojsbrMcp.tool.search_reviewers"
+msgstr "Buscar avaliadores"
+
+msgid "plugins.generic.ojsbrMcp.tool.search_reviewers.description"
+msgstr "Avaliadores com carga de trabalho, histórico, nota e interesses."
+
+msgid "plugins.generic.ojsbrMcp.tool.assign_reviewer"
+msgstr "Designar avaliador"
+
+msgid "plugins.generic.ojsbrMcp.tool.assign_reviewer.description"
+msgstr "Convidar um avaliador para a rodada atual, com prazos, método, arquivos e e-mail."
+
+msgid "plugins.generic.ojsbrMcp.tool.update_review_assignment"
+msgstr "Alterar prazos da avaliação"
+
+msgid "plugins.generic.ojsbrMcp.tool.update_review_assignment.description"
+msgstr "Alterar prazos, método, formulário ou arquivos visíveis de uma avaliação."
+
+msgid "plugins.generic.ojsbrMcp.tool.remind_reviewer"
+msgstr "Lembrar avaliador"
+
+msgid "plugins.generic.ojsbrMcp.tool.remind_reviewer.description"
+msgstr "Enviar um lembrete ao avaliador."
+
+msgid "plugins.generic.ojsbrMcp.tool.unassign_reviewer"
+msgstr "Cancelar avaliador"
+
+msgid "plugins.generic.ojsbrMcp.tool.unassign_reviewer.description"
+msgstr "Cancelar uma avaliação aceita ou remover um convite."
+
+msgid "plugins.generic.ojsbrMcp.tool.reinstate_reviewer"
+msgstr "Reintegrar avaliador"
+
+msgid "plugins.generic.ojsbrMcp.tool.reinstate_reviewer.description"
+msgstr "Reintegrar uma avaliação cancelada."
+
+msgid "plugins.generic.ojsbrMcp.tool.confirm_review"
+msgstr "Confirmar parecer"
+
+msgid "plugins.generic.ojsbrMcp.tool.confirm_review.description"
+msgstr "Marcar o parecer como lido, avaliar o avaliador e agradecer."
+
+msgid "plugins.generic.ojsbrMcp.tool.list_discussions"
+msgstr "Listar discussões"
+
+msgid "plugins.generic.ojsbrMcp.tool.list_discussions.description"
+msgstr "Discussões da submissão por etapa."
+
+msgid "plugins.generic.ojsbrMcp.tool.get_discussion"
+msgstr "Ler discussão"
+
+msgid "plugins.generic.ojsbrMcp.tool.get_discussion.description"
+msgstr "Mensagens e arquivos de uma discussão."
+
+msgid "plugins.generic.ojsbrMcp.tool.create_discussion"
+msgstr "Iniciar discussão"
+
+msgid "plugins.generic.ojsbrMcp.tool.create_discussion.description"
+msgstr "Iniciar uma discussão com participantes da etapa; eles recebem e-mail."
+
+msgid "plugins.generic.ojsbrMcp.tool.reply_discussion"
+msgstr "Responder discussão"
+
+msgid "plugins.generic.ojsbrMcp.tool.reply_discussion.description"
+msgstr "Adicionar uma mensagem à discussão."
+
+msgid "plugins.generic.ojsbrMcp.tool.set_discussion_status"
+msgstr "Fechar ou reabrir discussão"
+
+msgid "plugins.generic.ojsbrMcp.tool.set_discussion_status.description"
+msgstr "Fechar ou reabrir uma discussão."
+
+msgid "plugins.generic.ojsbrMcp.tool.update_publication_metadata"
+msgstr "Editar metadados"
+
+msgid "plugins.generic.ojsbrMcp.tool.update_publication_metadata.description"
+msgstr "Alterar título, resumo, palavras-chave, seção, páginas, licença, referências."
+
+msgid "plugins.generic.ojsbrMcp.tool.update_contributor"
+msgstr "Editar contribuidor"
+
+msgid "plugins.generic.ojsbrMcp.tool.update_contributor.description"
+msgstr "Alterar nomes, e-mail, país e biografia de um autor."
+
+msgid "plugins.generic.ojsbrMcp.tool.publish_publication"
+msgstr "Agendar ou publicar"
+
+msgid "plugins.generic.ojsbrMcp.tool.publish_publication.description"
+msgstr "Agendar em uma edição ou publicar um artigo."
+
+msgid "plugins.generic.ojsbrMcp.tool.unpublish_publication"
+msgstr "Despublicar"
+
+msgid "plugins.generic.ojsbrMcp.tool.unpublish_publication.description"
+msgstr "Retirar do site uma versão publicada ou agendada."
+
+msgid "plugins.generic.ojsbrMcp.tool.create_publication_version"
+msgstr "Nova versão"
+
+msgid "plugins.generic.ojsbrMcp.tool.create_publication_version.description"
+msgstr "Criar uma nova versão de um artigo publicado."
+
+msgid "plugins.generic.ojsbrMcp.tool.list_submission_files"
+msgstr "Listar arquivos"
+
+msgid "plugins.generic.ojsbrMcp.tool.list_submission_files.description"
+msgstr "Arquivos da submissão por etapa."
+
+msgid "plugins.generic.ojsbrMcp.tool.get_submission_file"
+msgstr "Ler arquivo"
+
+msgid "plugins.generic.ojsbrMcp.tool.get_submission_file.description"
+msgstr "O texto de um arquivo (PDF, Word...) ou o próprio arquivo."
+
+msgid "plugins.generic.ojsbrMcp.tool.upload_submission_file"
+msgstr "Enviar arquivo"
+
+msgid "plugins.generic.ojsbrMcp.tool.upload_submission_file.description"
+msgstr "Enviar um arquivo para uma etapa da submissão."
+
+msgid "plugins.generic.ojsbrMcp.tool.create_galley"
+msgstr "Criar composição"
+
+msgid "plugins.generic.ojsbrMcp.tool.create_galley.description"
+msgstr "Adicionar uma composição final (PDF, HTML...) na produção."
+
+msgid "plugins.generic.ojsbrMcp.tool.list_issues"
+msgstr "Listar edições"
+
+msgid "plugins.generic.ojsbrMcp.tool.list_issues.description"
+msgstr "Edições publicadas e futuras."
+
+msgid "plugins.generic.ojsbrMcp.tool.get_issue"
+msgstr "Sumário da edição"
+
+msgid "plugins.generic.ojsbrMcp.tool.get_issue.description"
+msgstr "O sumário de uma edição."
+
+msgid "plugins.generic.ojsbrMcp.tool.create_issue"
+msgstr "Criar edição"
+
+msgid "plugins.generic.ojsbrMcp.tool.create_issue.description"
+msgstr "Criar uma edição futura."
+
+msgid "plugins.generic.ojsbrMcp.tool.publish_issue"
+msgstr "Publicar edição"
+
+msgid "plugins.generic.ojsbrMcp.tool.publish_issue.description"
+msgstr "Publicar uma edição e seus artigos agendados."
+
+msgid "plugins.generic.ojsbrMcp.tool.list_dois"
+msgstr "Listar DOIs"
+
+msgid "plugins.generic.ojsbrMcp.tool.list_dois.description"
+msgstr "DOIs dos artigos e a situação do depósito."
+
+msgid "plugins.generic.ojsbrMcp.tool.assign_dois"
+msgstr "Atribuir DOIs"
+
+msgid "plugins.generic.ojsbrMcp.tool.assign_dois.description"
+msgstr "Criar os DOIs das submissões."
+
+msgid "plugins.generic.ojsbrMcp.tool.deposit_dois"
+msgstr "Depositar DOIs"
+
+msgid "plugins.generic.ojsbrMcp.tool.deposit_dois.description"
+msgstr "Depositar DOIs na agência configurada (Crossref, DataCite...)."
+
+msgid "plugins.generic.ojsbrMcp.tool.mark_dois"
+msgstr "Marcar situação do DOI"
+
+msgid "plugins.generic.ojsbrMcp.tool.mark_dois.description"
+msgstr "Marcar DOIs como registrados, não registrados ou desatualizados."
+
+msgid "plugins.generic.ojsbrMcp.tool.search_users"
+msgstr "Buscar usuários"
+
+msgid "plugins.generic.ojsbrMcp.tool.search_users.description"
+msgstr "Pessoas da revista e seus grupos de usuários."
+
+msgid "plugins.generic.ojsbrMcp.tool.get_user"
+msgstr "Perfil do usuário"
+
+msgid "plugins.generic.ojsbrMcp.tool.get_user.description"
+msgstr "Perfil, papéis e situação de uma conta."
+
+msgid "plugins.generic.ojsbrMcp.tool.invite_user"
+msgstr "Convidar para papéis"
+
+msgid "plugins.generic.ojsbrMcp.tool.invite_user.description"
+msgstr "Convidar uma pessoa para papéis por e-mail (convite do OJS)."
+
+msgid "plugins.generic.ojsbrMcp.tool.assign_user_roles"
+msgstr "Adicionar papéis"
+
+msgid "plugins.generic.ojsbrMcp.tool.assign_user_roles.description"
+msgstr "Incluir uma conta existente em grupos de usuários."
+
+msgid "plugins.generic.ojsbrMcp.tool.remove_user_roles"
+msgstr "Remover papéis"
+
+msgid "plugins.generic.ojsbrMcp.tool.remove_user_roles.description"
+msgstr "Encerrar a participação de uma pessoa em grupos de usuários."
+
+msgid "plugins.generic.ojsbrMcp.tool.set_user_status"
+msgstr "Desativar ou ativar conta"
+
+msgid "plugins.generic.ojsbrMcp.tool.set_user_status.description"
+msgstr "Desativar ou reativar uma conta."
+
+msgid "plugins.generic.ojsbrMcp.tool.update_user"
+msgstr "Editar conta"
+
+msgid "plugins.generic.ojsbrMcp.tool.update_user.description"
+msgstr "Alterar nomes, e-mail, afiliação e interesses de uma conta."
+
+msgid "plugins.generic.ojsbrMcp.tool.get_journal_settings"
+msgstr "Ler configurações da revista"
+
+msgid "plugins.generic.ojsbrMcp.tool.get_journal_settings.description"
+msgstr "Textos, políticas, diretrizes, contato, ISSN e padrões de avaliação."
+
+msgid "plugins.generic.ojsbrMcp.tool.update_journal_settings"
+msgstr "Alterar configurações da revista"
+
+msgid "plugins.generic.ojsbrMcp.tool.update_journal_settings.description"
+msgstr "Alterar textos, políticas, contato, ISSN, padrões de avaliação e prefixo DOI."
+
+msgid "plugins.generic.ojsbrMcp.tool.create_section"
+msgstr "Criar seção"
+
+msgid "plugins.generic.ojsbrMcp.tool.create_section.description"
+msgstr "Criar uma seção da revista."
+
+msgid "plugins.generic.ojsbrMcp.tool.update_section"
+msgstr "Alterar seção"
+
+msgid "plugins.generic.ojsbrMcp.tool.update_section.description"
+msgstr "Alterar uma seção da revista."
+
+msgid "plugins.generic.ojsbrMcp.tool.get_payment_settings"
+msgstr "Configurações de pagamento"
+
+msgid "plugins.generic.ojsbrMcp.tool.get_payment_settings.description"
+msgstr "Pagamentos ativos, moeda, taxas e método de pagamento."
+
+msgid "plugins.generic.ojsbrMcp.tool.update_payment_settings"
+msgstr "Alterar pagamentos"
+
+msgid "plugins.generic.ojsbrMcp.tool.update_payment_settings.description"
+msgstr "Ativar ou desativar pagamentos, moeda, taxas e método."
+
+msgid "plugins.generic.ojsbrMcp.tool.list_payments"
+msgstr "Listar pagamentos"
+
+msgid "plugins.generic.ojsbrMcp.tool.list_payments.description"
+msgstr "Pagamentos concluídos da revista."
+
+msgid "plugins.generic.ojsbrMcp.tool.set_publication_fee_status"
+msgstr "Taxa de publicação"
+
+msgid "plugins.generic.ojsbrMcp.tool.set_publication_fee_status.description"
+msgstr "Registrar a taxa de publicação da submissão como paga, isenta ou não paga."
+
+msgid "plugins.generic.ojsbrMcp.tool.get_editorial_stats"
+msgstr "Atividade editorial"
+
+msgid "plugins.generic.ojsbrMcp.tool.get_editorial_stats.description"
+msgstr "Submissões recebidas, aceitas, rejeitadas, dias até a decisão, taxas."
+
+msgid "plugins.generic.ojsbrMcp.tool.get_publication_stats"
+msgstr "Acessos e downloads"
+
+msgid "plugins.generic.ojsbrMcp.tool.get_publication_stats.description"
+msgstr "Visualizações de resumos e downloads de composições."

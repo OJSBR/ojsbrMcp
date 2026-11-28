@@ -1,13 +1,13 @@
 # OJSBR MCP — OJS plugin
 
 [![OJS](https://img.shields.io/badge/OJS-3.5-brightgreen)](https://pkp.sfu.ca/ojs/)
-[![Version](https://img.shields.io/badge/version-5.0.0.0-blue)](version.xml)
+[![Version](https://img.shields.io/badge/version-5.1.0.0-blue)](version.xml)
 [![License](https://img.shields.io/badge/license-GPL--3.0-lightgrey)](LICENSE)
 [![MCP](https://img.shields.io/badge/MCP-2025--11--25-purple)](https://modelcontextprotocol.io)
 
-**⬇️ Install package:** [OJS 3.5](https://github.com/OJSBR/ojsbrMcp/releases/download/5.0.0.0/ojsbrMcp-5.0.0.0.tar.gz) — or browse all [Releases](../../releases).
+**⬇️ Install package:** [OJS 3.5](https://github.com/OJSBR/ojsbrMcp/releases/download/5.1.0.0/ojsbrMcp-5.1.0.0.tar.gz) — or browse all [Releases](../../releases).
 
-A generic plugin for **Open Journal Systems (OJS) 3.5** that puts a **[Model Context Protocol](https://modelcontextprotocol.io) (MCP) server inside OJS**, so AI agents — **Codex, Claude Code, Cursor, VS Code, Gemini CLI, Claude Desktop** and any other MCP client — can do the work of a journal editor through tools: read the editorial dashboard, open submissions, take decisions, invite reviewers, talk to authors, edit metadata, publish.
+A generic plugin for **Open Journal Systems (OJS) 3.5** that puts a **[Model Context Protocol](https://modelcontextprotocol.io) (MCP) server inside OJS**, so AI agents — **Codex, Claude Code, Cursor, VS Code, Gemini CLI, Claude Desktop** and any other MCP client — can do the work of a journal editor and manager through 57 tools: read the editorial dashboard, open submissions, take decisions, invite reviewers, talk to authors, edit metadata, publish, deposit DOIs, manage people, journal settings and payments.
 
 - **One credential per agent**, as many as needed ("Codex – production", "Cloud – staging"…), each with **its own journals and its own tools**.
 - A credential **acts as the OJS account of the person who created it** and can only **narrow** what that account may do. The account's roles, assignments and state are read again **at every call**.
@@ -22,7 +22,7 @@ A generic plugin for **Open Journal Systems (OJS) 3.5** that puts a **[Model Con
 
 | Application | Branch | Plugin release | Tested on |
 |-------------|--------|----------------|-----------|
-| OJS 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 5.0.0.0 | OJS **3.5.0.6** (pkp-lib 3_5_0-6), PHP 8.3, MariaDB 11.4 |
+| OJS 3.5.x | [`stable-3_5_0`](../../tree/stable-3_5_0) *(default)* | 5.1.0.0 | OJS **3.5.0.6** (pkp-lib 3_5_0-6), PHP 8.3, MariaDB 11.4 |
 
 The first number of the version names the OJS line (5 = OJS 3.5). OMP and OPS are not supported.
 
@@ -43,10 +43,11 @@ The first number of the version names the OJS line (5 = OJS 3.5). OMP and OPS ar
                                             7. run as the account, inside that journal → audit entry
 ```
 
-- **Endpoints** (Streamable HTTP; JSON responses; stateless — no `Mcp-Session-Id`):
+- **Endpoints** (Streamable HTTP; stateless — no `Mcp-Session-Id`):
   - `[index.php]/index/api/v1/mcp` — every journal of the credential (tools take `journal`).
   - `[index.php]/{journal}/api/v1/mcp` — that journal only (`journal` optional).
 - **Methods:** `initialize`, `ping`, `tools/list`, `tools/call` (and empty `resources/list`, `prompts/list`). Protocol revisions 2025-11-25, 2025-06-18, 2025-03-26 and 2024-11-05; batches accepted.
+- **Responses:** a request whose `Accept` header includes `text/event-stream` (what Codex, Claude Code and the official SDKs send) is answered as a **Server-Sent Events stream**: when the request carries `params._meta.progressToken`, the tool's `notifications/progress` events are sent while it runs (text extraction, DOI assignment and deposit, issue publication), then the JSON-RPC response. Other clients get a single `application/json` response. Server-initiated streams (`GET`) are not offered (405), as the protocol allows.
 - **Discovery is filtered:** `tools/list` shows only the tools enabled for the credential that the account could use in one of its journals. Every call is authorised again anyway.
 - **The core does the work.** Tools call the same repositories, forms and policies as the OJS screens and REST API (decision steps and emails, `AddParticipantForm`, the reviewer forms, `Repo::publication()->publish()`…), so emails, notifications and the activity log are the ones OJS produces, and the account is recorded as the editor, sender or uploader.
 - Nothing in the OJS core is changed.
@@ -66,7 +67,7 @@ The first number of the version names the OJS line (5 = OJS 3.5). OMP and OPS ar
 
 ![New credential: name, journals, tools by category with presets](docs/create-pt_BR.jpg)
 
-- A credential is **named**, bound to the **creator's account**, has a list of **journals**, a list of **tools** (grouped by category, with *Read only* / *Full editor* presets), an optional **expiry date**, and the **confirmation** option (on by default).
+- A credential is **named**, bound to the **creator's account**, has a list of **journals**, a list of **tools** (grouped by category, with *Read only* / *Full editor* presets; titles and descriptions in English, Portuguese and Spanish), an optional **expiry date**, and the **confirmation** option (on by default).
 - The **token** (`ojsmcp_` + 256 random bits, base64url) is shown **once**, in the response to the creation form (never in an address). Only its **SHA-256** is stored; the list shows a hint (`ojsmcp_AbCd…wxyz`).
 - **Revocation** applies on the next call and only to that credential. Revoked credentials stay listed (and audited).
 - Authentication: `Authorization: Bearer <token>`. For servers that strip that header (some Apache/PHP-FPM setups) the plugin also reads `X-MCP-Token`, or add to `.htaccess`: `SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1`.
@@ -113,7 +114,25 @@ The first number of the version names the OJS line (5 = OJS 3.5). OMP and OPS ar
 | issues | `get_issue` |  | An issue with its table of contents: sections and, in each, the articles (submission ID, title, authors, pages, status). |
 | issues | `create_issue` | ✎ | Create a future (unpublished) issue. |
 | issues | `publish_issue` | ✎⚠ | Publish a future issue: it becomes the current issue and every article scheduled in it goes online. Readers are not notified by this tool. |
+| dois | `list_dois` |  | DOIs of the articles of the journal with their deposit state (unregistered, submitted, registered, error, stale), the registration agency configured and the DOI prefix. Filter by state or submission. |
+| dois | `assign_dois` | ✎ | Create the DOIs of submissions (article, and galleys when enabled) with the journal's DOI prefix and suffix pattern. |
+| dois | `deposit_dois` | ✎⚠ | Deposit the DOIs of published submissions with the registration agency configured for the journal. The deposit runs as a queued job; list_dois shows the state (submitted, then registered or error). |
+| dois | `mark_dois` | ✎ | Mark the DOIs of published submissions as registered (deposited outside OJS), unregistered, or stale (metadata changed, needs a new deposit). |
 | users | `search_users` |  | People with a role in the journal, by name, email or user group, with their user groups (to pick userId and userGroupId for assign_participant). |
+| users | `get_user` |  | A user of the journal: names, email, affiliation, ORCID, country, review interests, the user groups the person has in this journal (with dates), whether the account is disabled, registration and last login. |
+| users | `invite_user` | ✎ | Invite a person to one or more user groups of the journal with the OJS invitation flow: the person receives an email and accepts (creating an account if needed). Give an email for someone new, or userId for an existing account. |
+| users | `assign_user_roles` | ✎ | Add an existing account to user groups of the journal directly (no invitation), e.g. make a registered user a reviewer. |
+| users | `remove_user_roles` | ✎⚠ | End the membership of a user in user groups of the journal (the history of past roles is kept, as in OJS 3.5). |
+| users | `set_user_status` | ✎⚠ | Disable an account (the person can no longer log in) or enable it again. Only for accounts the bound account may administer. |
+| users | `update_user` | ✎ | Change the profile of an account: names, email, affiliation, country, ORCID URL, phone, biography, review interests. Only for accounts the bound account may administer. |
+| settings | `get_journal_settings` |  | The editable settings of the journal: names and description, about, author and review guidelines, submission checklist, policies (copyright, privacy, open access, competing interests), contact and support, ISSN, publisher, review defaults, license, whether submissions are open. |
+| settings | `update_journal_settings` | ✎ | Change settings of the journal (only the keys given; multilingual texts replace the given locales). Validated by OJS as in the settings forms. |
+| settings | `create_section` | ✎ | Create a section of the journal. |
+| settings | `update_section` | ✎ | Change a section (sectionId from get_journal): titles, policy, open or closed to submissions, peer review, abstract word limit. |
+| payments | `get_payment_settings` |  | Whether payments are on, the currency, each fee (publication, article and issue purchase, membership) and the payment method plugin configured. |
+| payments | `update_payment_settings` | ✎ | Turn payments on or off, change the currency (ISO 4217) and the fees. |
+| payments | `list_payments` |  | Completed payments of the journal, newest first: type, amount, currency, who paid, what for (submission, issue...), date and payment method. |
+| payments | `set_publication_fee_status` | ✎ | Record the publication fee of a submission as paid, waived or unpaid (as the Payment tab of the workflow). Needs the publication fee to be on. |
 | stats | `get_editorial_stats` |  | Editorial activity of the journal in a period: submissions received, accepted, declined, published, days to first decision and to accept or decline, acceptance and rejection rates. |
 | stats | `get_publication_stats` |  | Views of abstracts and downloads of galleys in a period: the most read articles, or one article when submissionId is given. |
 
@@ -210,7 +229,7 @@ OJS_MCP_URL=https://journal.example.org/index.php/index/api/v1/mcp OJS_MCP_TOKEN
 | Client | Mode | Result |
 |--------|------|--------|
 | Claude Code 2.1.330 | `claude mcp add --transport http … --header "Authorization: Bearer …"`, `claude mcp list` | ✔ Connected (authenticated, initialize) |
-| Official MCP TypeScript SDK 1.32.2 (`StreamableHTTPClientTransport`) | Bearer header | initialize, tools/list (filtered by credential), tools/call, refused call returned as `isError` |
+| Official MCP TypeScript SDK 1.32.2 (`StreamableHTTPClientTransport`) | Bearer header, SSE responses | initialize, tools/list (filtered by credential), tools/call, `notifications/progress` received through `onprogress`, refused call returned as `isError` |
 | curl / Python (`tools/dev/mcp.py`) | Bearer and `X-MCP-Token` | every tool, the full editorial workflow and the acceptance criteria |
 
 Codex, Cursor, VS Code and Gemini CLI use the same Streamable HTTP transport with a Bearer header; their configuration is above but they were not run against this release.
@@ -226,7 +245,7 @@ Codex, Cursor, VS Code and Gemini CLI use the same Streamable HTTP transport wit
 | 5 | Successes, refusals and failures are audited; the token never appears | 5a–5c and the audit table (no `ojsmcp_` value in any entry) |
 | 6 | A real MCP client authenticates, discovers and runs the tools | Claude Code (connected) and the official SDK (discover + run); reproducible examples above |
 
-The full editorial workflow (assign editor → send to review → invite reviewer → change dates → remind → discussion with the author → edit metadata → confirm review and thank → accept → production → issue → galley → schedule → publish issue → new version) runs through MCP in `tools/dev/workflow_test.py`, with OJS's own emails (checked in the email log, variables filled).
+Manager tools (invite to roles, add/remove roles, disable and edit accounts, journal settings and sections, payment settings, publication fee, DOI assignment, deposit and states) and SSE progress run in `tools/dev/manager_test.py`. The full editorial workflow (assign editor → send to review → invite reviewer → change dates → remind → discussion with the author → edit metadata → confirm review and thank → accept → production → issue → galley → schedule → publish issue → new version) runs through MCP in `tools/dev/workflow_test.py`, with OJS's own emails (checked in the email log, variables filled).
 
 ## Development and tests
 
@@ -238,6 +257,8 @@ tools/dev/ojs.sh php plugins/generic/ojsbrMcp/tools/dev/seed.php  # journals A a
 read ID TOKEN <<< "$(tools/dev/ojs.sh php plugins/generic/ojsbrMcp/tools/dev/admin.php credential gestor Codex jornala,jornalb all)"
 python3 tools/dev/workflow_test.py "$TOKEN" 2                     # editorial workflow end to end
 python3 tools/dev/acceptance_test.py                              # criteria 2–5
+read ID TOKEN2 <<< "$(tools/dev/ojs.sh php plugins/generic/ojsbrMcp/tools/dev/admin.php credential gestor Manager jornala all noconfirm)"
+python3 tools/dev/manager_test.py "$TOKEN2" 2                      # people, settings, payments, DOIs, SSE progress
 ```
 
 PHPUnit tests (`tests/`: class loading against pkp-lib, locales, tokens, audit sanitising, tool schemas, token extraction) run in CI through `pkp/pkp-github-actions`, or in the dev container with [`tools/dev/phpunit-bootstrap.php`](tools/dev/phpunit-bootstrap.php). `tools/` and `tests/` are left out of the package.
@@ -246,16 +267,18 @@ PHPUnit tests (`tests/`: class loading against pkp-lib, locales, tokens, audit s
 
 - **Authentication is a manual Bearer token** (no OAuth yet): Claude Desktop and claude.ai connectors need `mcp-remote`.
 - `publish_issue` does not send the "new issue" notification to readers, and does not run the public-identifier assignment form for pubId plugins other than DOI (DOIs are created as in the issue grid).
-- No server-to-client streaming (SSE), resources or prompts; every response is a single JSON message.
-- Not covered yet: submitting on behalf of authors, editing review forms, user management, journal settings, payments, subscriptions, DOI deposits, JATS.
+- DOI deposits run as OJS queued jobs: they happen when the journal's job runner runs (as with the DOI manager); `list_dois` shows the outcome. Agency credentials are set in the agency plugin, not through MCP.
+- Payments: fees, settings, completed payments and the publication fee; subscriptions (types, individual and institutional subscriptions) are not covered.
+- People: invitations follow the OJS 3.5 flow (the person accepts by email); passwords are never set by the agent. Accounts are changed only where `Validation::canAdminister()` allows.
+- No MCP resources or prompts; no server-initiated (`GET`) event stream.
 - File tools send and receive files as base64 within the size limit; text extraction depends on the parsers configured for OJS search (`pdftotext`, `antiword`…).
-- Section editors' discussions follow OJS: they see the discussions they take part in; managers see all.
+- The descriptions sent to agents are in English (models follow them best); the credential form shows them translated.
 
 ## Roadmap
 
 1. **OAuth 2.1** authorisation (MCP authorization spec) for remote clients without static tokens (Claude connectors, ChatGPT), with consent per journal and per tool.
 2. Editor assignment by rules and suggestions (section, keywords, workload), reviewer suggestions by similarity.
-3. Reader notification and pubId assignment when publishing issues; DOI and Crossref deposit tools.
+3. Reader notification and pubId assignment when publishing issues; issue and galley DOIs; subscriptions.
 4. MCP resources (submission files, journal policies) and prompts (decision letters, reviewer invitations).
 5. IP allow-lists and per-credential rate limits; audit export (CSV) and retention policy.
 6. Publication in the PKP Plugin Gallery.
@@ -264,7 +287,7 @@ Publishing, declining and sending emails already exist as tools and always go th
 
 ## Resumo em português
 
-Plugin genérico para **OJS 3.5** que oferece um **servidor MCP dentro do OJS**: agentes de IA (Codex, Claude Code, Cursor, VS Code, Gemini CLI, Claude Desktop) fazem o trabalho do editor por ferramentas — painel editorial, submissões, decisões, avaliadores, discussões, metadados, arquivos, edições e publicação.
+Plugin genérico para **OJS 3.5** que oferece um **servidor MCP dentro do OJS**: agentes de IA (Codex, Claude Code, Cursor, VS Code, Gemini CLI, Claude Desktop) fazem o trabalho do editor e do gestor por 57 ferramentas — painel editorial, submissões, decisões, avaliadores, discussões, metadados, arquivos, edições, publicação, DOIs (atribuição e depósito), usuários (convites, papéis, contas), configurações e seções da revista, pagamentos e taxa de publicação. Respostas em SSE com progresso para clientes que aceitam `text/event-stream`.
 
 - **Uma credencial por agente**, quantas forem necessárias, cada uma com **suas revistas e suas ferramentas**; age como a **conta de quem a criou** e só **restringe** o que essa conta pode fazer — papéis, designações e situação da conta são relidos **a cada chamada** (perder o acesso, o papel ou ter a conta desativada vale já na chamada seguinte).
 - **Token** (256 bits) mostrado **uma única vez**; só o hash SHA-256 fica no banco; **revogação imediata**, só da credencial revogada.

@@ -84,7 +84,7 @@ class McpController extends PKPBaseController
         return parent::getParameter($parameterName, $default);
     }
 
-    public function post(Request $illuminateRequest): JsonResponse|Response
+    public function post(Request $illuminateRequest): JsonResponse|Response|\Symfony\Component\HttpFoundation\StreamedResponse
     {
         $this->dropSession($illuminateRequest);
         $server = new McpServer($this->plugin, $this->getRequest()->getContext());

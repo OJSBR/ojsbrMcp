@@ -145,6 +145,13 @@ class McpAccessHandler extends Handler
         ];
     }
 
+    /** A translation, or the given text for tools added by other plugins (no locale key). */
+    protected static function text(string $key, string $fallback): string
+    {
+        $text = __($key);
+        return str_starts_with($text, '##') ? $fallback : $text;
+    }
+
     /**
      * @param array $args
      * @param PKPRequest $request
@@ -230,7 +237,13 @@ class McpAccessHandler extends Handler
 
         $toolGroups = [];
         foreach (ToolRegistry::byCategory() as $category => $tools) {
-            $toolGroups[$category] = array_map(fn ($t) => ['name' => $t->name, 'title' => $t->title, 'description' => $t->description, 'write' => $t->write, 'destructive' => $t->destructive], $tools);
+            $toolGroups[$category] = array_map(fn ($t) => [
+                'name' => $t->name,
+                'title' => self::text("plugins.generic.ojsbrMcp.tool.{$t->name}", $t->title),
+                'description' => self::text("plugins.generic.ojsbrMcp.tool.{$t->name}.description", $t->description),
+                'write' => $t->write,
+                'destructive' => $t->destructive,
+            ], $tools);
         }
 
         $dispatcher = $request->getDispatcher();

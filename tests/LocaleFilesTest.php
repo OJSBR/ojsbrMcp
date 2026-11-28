@@ -91,6 +91,10 @@ class LocaleFilesTest extends PKPTestCase
         foreach (\APP\plugins\generic\ojsbrMcp\classes\tools\ToolRegistry::CATEGORIES as $category) {
             $this->assertArrayHasKey(self::PREFIX . "category.{$category}", $master);
         }
+        foreach (array_keys(\APP\plugins\generic\ojsbrMcp\classes\tools\ToolRegistry::all()) as $tool) {
+            $this->assertArrayHasKey(self::PREFIX . "tool.{$tool}", $master, "Title of {$tool} for the credential form.");
+            $this->assertArrayHasKey(self::PREFIX . "tool.{$tool}.description", $master, "Description of {$tool} for the credential form.");
+        }
         foreach (['success', 'preview', 'denied', 'invalid', 'error', 'unauthenticated', 'limited'] as $result) {
             $this->assertArrayHasKey(self::PREFIX . "result.{$result}", $master);
         }

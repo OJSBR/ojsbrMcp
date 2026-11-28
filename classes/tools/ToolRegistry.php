@@ -21,7 +21,7 @@ use PKP\security\Role;
 class ToolRegistry
 {
     /** Categories, in the order of the credential form. */
-    public const CATEGORIES = ['journal', 'submissions', 'workflow', 'review', 'discussions', 'publication', 'files', 'issues', 'users', 'stats'];
+    public const CATEGORIES = ['journal', 'submissions', 'workflow', 'review', 'discussions', 'publication', 'files', 'issues', 'dois', 'users', 'settings', 'payments', 'stats'];
 
     /** Every editorial role (assistants included). */
     public const EDITORS = [Role::ROLE_ID_SITE_ADMIN, Role::ROLE_ID_MANAGER, Role::ROLE_ID_SUB_EDITOR, Role::ROLE_ID_ASSISTANT];
@@ -48,7 +48,11 @@ class ToolRegistry
                 PublicationTools::definitions(),
                 FileTools::definitions(),
                 IssueTools::definitions(),
+                DoiTools::definitions(),
                 UserTools::definitions(),
+                PeopleTools::definitions(),
+                SettingsTools::definitions(),
+                PaymentTools::definitions(),
                 StatsTools::definitions(),
             );
             // Other plugins may add tools (ToolDefinition objects) or remove some.
