@@ -679,6 +679,8 @@ class ReviewTools
             }
         }
         if ($thankForm) {
+            // A form built on the assignment as it is now: the core saves its whole object.
+            $thankForm = new ThankReviewerForm(Repo::reviewAssignment()->get($assignment->getId()));
             $thankForm->setData('message', $message);
             $thankForm->setData('skipEmail', false);
             $thankForm->execute();

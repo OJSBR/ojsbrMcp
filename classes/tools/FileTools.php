@@ -184,15 +184,7 @@ class FileTools
         if (!$file || (int) $file->getData('submissionId') !== $submission->getId()) {
             throw ToolError::notFound('File');
         }
-        $allowed = self::allowedStages($ctx, $submission, SubmissionFileAccessPolicy::SUBMISSION_FILE_ACCESS_READ);
-        // Files of a review, a note or a discussion are read through get_review / get_discussion.
-        if (!in_array((int) $file->getData('fileStage'), $allowed, true)
-            && !in_array((int) $file->getData('fileStage'), [SubmissionFile::SUBMISSION_FILE_REVIEW_ATTACHMENT, SubmissionFile::SUBMISSION_FILE_QUERY, SubmissionFile::SUBMISSION_FILE_NOTE], true)) {
-            throw ToolError::notFound('File');
-        }
-        if ((int) $file->getData('fileStage') === SubmissionFile::SUBMISSION_FILE_QUERY || (int) $file->getData('fileStage') === SubmissionFile::SUBMISSION_FILE_NOTE) {
-            $ctx->session->requireStageRole($ctx->context(), $submission, (int) $submission->getData('stageId'), ToolRegistry::EDITORS, 'Reading discussion files');
-        }
+        self::requireReadable($ctx, $submission, $file);
         $info = app()->get('file')->get((int) $file->getData('fileId'));
         if (!$info || !app()->get('file')->fs->fileExists($info->path)) {
             throw new ToolError('file_missing', 'The file is missing from the files directory.');
@@ -229,6 +221,35 @@ class FileTools
             throw ToolError::invalid('no_text', 'No text could be extracted from this file type on this server; ask for format=file.');
         }
         return $summary + ['format' => 'text', 'truncated' => strlen($text) >= 2_000_000, 'text' => mb_substr($text, 0, 1_000_000)];
+    }
+
+    /**
+     * The account may read this file: a file stage its assignments give access to (as the core's
+     * files endpoint); a review attachment only with an editorial role on that review stage; a
+     * discussion file only if the account may see the discussion.
+     */
+    protected static function requireReadable(ToolContext $ctx, Submission $submission, SubmissionFile $file): void
+    {
+        $stage = (int) $file->getData('fileStage');
+        if (in_array($stage, self::allowedStages($ctx, $submission, SubmissionFileAccessPolicy::SUBMISSION_FILE_ACCESS_READ), true)) {
+            return;
+        }
+        if ($stage === SubmissionFile::SUBMISSION_FILE_REVIEW_ATTACHMENT && (int) $file->getData('assocType') === Application::ASSOC_TYPE_REVIEW_ASSIGNMENT) {
+            $assignment = Repo::reviewAssignment()->get((int) $file->getData('assocId'));
+            $stages = $ctx->session->accessibleStages($ctx->context(), $submission);
+            if ($assignment && (int) $assignment->getSubmissionId() === $submission->getId()
+                && array_intersect($stages[(int) $assignment->getStageId()] ?? [], ToolRegistry::EDITORS)) {
+                return;
+            }
+        }
+        if (in_array($stage, [SubmissionFile::SUBMISSION_FILE_QUERY, SubmissionFile::SUBMISSION_FILE_NOTE], true) && (int) $file->getData('assocType') === Application::ASSOC_TYPE_NOTE) {
+            $note = \PKP\note\Note::find((int) $file->getData('assocId'));
+            $query = $note && (int) $note->assocType === Application::ASSOC_TYPE_QUERY ? \PKP\query\Query::find((int) $note->assocId) : null;
+            if ($query && DiscussionTools::canSee($ctx, $submission, $query)) {
+                return;
+            }
+        }
+        throw ToolError::notFound('File');
     }
 
     /** Decode the base64 of an upload, within the size limit, into a temporary file. */

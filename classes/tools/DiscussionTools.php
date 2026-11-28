@@ -114,13 +114,24 @@ class DiscussionTools
         if (!$query || (int) $query->assocType !== Application::ASSOC_TYPE_SUBMISSION || (int) $query->assocId !== $submission->getId()) {
             throw ToolError::notFound('Discussion');
         }
-        $stages = $ctx->session->accessibleStages($ctx->context(), $submission);
-        $helper = self::accessHelper($ctx, $submission);
-        $participant = QueryParticipant::withQueryId($query->id)->withUserId($ctx->session->user->getId())->exists();
-        if (empty($stages[(int) $query->stageId]) || (!$helper->getCanListAll((int) $query->stageId) && !$participant)) {
+        if (!self::canSee($ctx, $submission, $query)) {
             throw ToolError::notFound('Discussion');
         }
         return $query;
+    }
+
+    /** As the discussion grid: the stage is the account's, and it manages the stage or takes part. */
+    public static function canSee(ToolContext $ctx, Submission $submission, Query $query): bool
+    {
+        if ((int) $query->assocType !== Application::ASSOC_TYPE_SUBMISSION || (int) $query->assocId !== $submission->getId()) {
+            return false;
+        }
+        $stages = $ctx->session->accessibleStages($ctx->context(), $submission);
+        if (empty($stages[(int) $query->stageId])) {
+            return false;
+        }
+        return self::accessHelper($ctx, $submission)->getCanListAll((int) $query->stageId)
+            || QueryParticipant::withQueryId($query->id)->withUserId($ctx->session->user->getId())->exists();
     }
 
     public static function listDiscussions(ToolContext $ctx, array $args): array
