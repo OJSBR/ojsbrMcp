@@ -76,8 +76,9 @@ jobs:
               "${ARCHIVE}:application/vnd.ojsbr.plugin+tar.gz"
           done
 
+      # Never for a private repository, whatever the organization variable says.
       - name: Make the package public
-        if: ${{ vars.ENABLE_PUBLIC_GHCR_PACKAGE == 'true' }}
+        if: ${{ vars.ENABLE_PUBLIC_GHCR_PACKAGE == 'true' && !github.event.repository.private }}
         continue-on-error: true
         env:
           GH_TOKEN: ${{ secrets.OJSBR_PACKAGES_ADMIN_TOKEN }}
