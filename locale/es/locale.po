@@ -442,7 +442,7 @@ msgid "plugins.generic.ojsbrMcp.tool.list_discussions"
 msgstr "Listar discusiones"
 
 msgid "plugins.generic.ojsbrMcp.tool.list_discussions.description"
-msgstr "Discusiones del envío por etapa."
+msgstr "Discusiones de un envío o de toda la revista; abiertas en espera de respuesta."
 
 msgid "plugins.generic.ojsbrMcp.tool.get_discussion"
 msgstr "Leer discusión"

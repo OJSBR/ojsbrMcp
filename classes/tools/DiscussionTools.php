@@ -22,6 +22,7 @@ use APP\plugins\generic\ojsbrMcp\classes\mcp\ToolContext;
 use APP\plugins\generic\ojsbrMcp\classes\mcp\ToolDefinition;
 use APP\plugins\generic\ojsbrMcp\classes\mcp\ToolError;
 use APP\submission\Submission;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
 use PKP\controllers\grid\queries\QueriesAccessHelper;
 use PKP\core\PKPApplication;
@@ -44,9 +45,16 @@ class DiscussionTools
             new ToolDefinition(
                 'list_discussions',
                 'List discussions',
-                'Discussions of a submission visible to the account, per stage: subject, participants, number of messages, open or closed, last activity.',
+                'Discussions visible to the account: subject, stage, participants, number of messages, open or closed, last activity, who wrote last. With submissionId, those of that submission; without it, those of the whole journal (open ones by default), most recent activity first. awaitingReply=true lists the open discussions the account takes part in whose latest message is from someone else.',
                 'discussions',
-                ['properties' => ['submissionId' => $submissionId, 'stage' => ['type' => 'string', 'enum' => array_values(Formatter::STAGES)]], 'required' => ['submissionId']],
+                ['properties' => [
+                    'submissionId' => ['type' => 'integer', 'description' => 'Submission ID. Leave it out to list across the journal.'],
+                    'stage' => ['type' => 'string', 'enum' => array_values(Formatter::STAGES)],
+                    'status' => ['type' => 'string', 'enum' => ['open', 'closed', 'all'], 'description' => 'Default "all" with submissionId, "open" without it.'],
+                    'awaitingReply' => ['type' => 'boolean', 'description' => 'Only open discussions the account takes part in whose latest message is not the account\'s.'],
+                    'offset' => ['type' => 'integer', 'minimum' => 0, 'description' => 'Without submissionId.'],
+                    'count' => ['type' => 'integer', 'minimum' => 1, 'maximum' => 100, 'description' => 'Without submissionId; default 30.'],
+                ]],
                 ToolRegistry::EDITORS,
                 self::listDiscussions(...),
             ),
@@ -136,36 +144,122 @@ class DiscussionTools
 
     public static function listDiscussions(ToolContext $ctx, array $args): array
     {
-        $submission = $ctx->submission();
-        $stages = $ctx->session->accessibleStages($ctx->context(), $submission);
-        $helper = self::accessHelper($ctx, $submission);
         $onlyStage = $ctx->arg('stage') !== null ? Formatter::stageId($ctx->arg('stage')) : null;
-        $userId = $ctx->session->user->getId();
-        $items = [];
-        foreach (Query::withAssoc(Application::ASSOC_TYPE_SUBMISSION, $submission->getId())->orderBy('seq')->get() as $query) {
-            $stageId = (int) $query->stageId;
-            if (empty($stages[$stageId]) || ($onlyStage && $stageId !== $onlyStage)) {
-                continue;
-            }
-            $participantIds = QueryParticipant::withQueryId($query->id)->pluck('user_id')->map(intval(...))->all();
-            if (!$helper->getCanListAll($stageId) && !in_array($userId, $participantIds, true)) {
-                continue;
-            }
-            $notes = Note::withAssoc(Application::ASSOC_TYPE_QUERY, $query->id)->withSort(Note::NOTE_ORDER_DATE_CREATED, \PKP\db\DAO::SORT_DIRECTION_ASC)->get();
-            $head = $notes->first();
-            $last = $notes->last();
-            $items[] = [
-                'discussionId' => $query->id,
-                'stage' => Formatter::stageName($stageId),
-                'subject' => $head?->title,
-                'from' => $head ? Repo::user()->get((int) $head->userId, true)?->getFullName() : null,
-                'participants' => array_values(array_filter(array_map(fn ($id) => Repo::user()->get($id, true)?->getFullName(), $participantIds))),
-                'messages' => $notes->count(),
-                'closed' => (bool) $query->closed,
-                'lastActivity' => $last?->dateModified?->toDateTimeString() ?? $last?->dateCreated?->toDateTimeString(),
-            ];
+        if ($ctx->arg('stage') !== null && !$onlyStage) {
+            throw ToolError::invalid('invalid_argument', 'Unknown stage.');
         }
-        return ['submissionId' => $submission->getId(), 'discussions' => $items];
+        $awaitingReply = $ctx->boolArg('awaitingReply');
+        $status = $awaitingReply ? 'open' : $ctx->arg('status', $ctx->intArg('submissionId') !== null ? 'all' : 'open');
+        if (!in_array($status, ['open', 'closed', 'all'], true)) {
+            throw ToolError::invalid('invalid_argument', '"status" must be open, closed or all.');
+        }
+        $userId = $ctx->session->user->getId();
+        $context = $ctx->context();
+
+        $queries = Query::query()
+            ->select('queries.*')
+            ->selectSub(DB::table('notes')->selectRaw('MAX(date_created)')->where('assoc_type', Application::ASSOC_TYPE_QUERY)->whereColumn('assoc_id', 'queries.query_id'), 'last_activity')
+            ->where('assoc_type', Application::ASSOC_TYPE_SUBMISSION);
+        if ($onlyStage) {
+            $queries->where('stage_id', $onlyStage);
+        }
+        if ($status !== 'all') {
+            $queries->where('closed', $status === 'closed');
+        }
+        if ($awaitingReply) {
+            // The account takes part and someone else wrote the latest message.
+            $queries->withUserId($userId)->whereRaw(
+                '(SELECT n.user_id FROM notes n WHERE n.assoc_type = ? AND n.assoc_id = queries.query_id ORDER BY n.date_created DESC, n.note_id DESC LIMIT 1) <> ?',
+                [Application::ASSOC_TYPE_QUERY, $userId]
+            );
+        }
+
+        if ($ctx->intArg('submissionId') !== null) {
+            $submission = $ctx->submission();
+            $stages = $ctx->session->accessibleStages($context, $submission);
+            $helper = self::accessHelper($ctx, $submission);
+            $items = [];
+            foreach ($queries->where('assoc_id', $submission->getId())->orderBy('seq')->get() as $query) {
+                $participantIds = self::participantIds($query);
+                if (self::visible($stages, $helper, $query, $participantIds, $userId)) {
+                    $items[] = self::summary($query, $participantIds);
+                }
+            }
+            return ['submissionId' => $submission->getId(), 'discussions' => $items];
+        }
+
+        // Across the journal: candidates in one query, then the same visibility rule as above.
+        $queries->whereIn('assoc_id', DB::table('submissions')->where('context_id', $context->getId())->select('submission_id'));
+        $seesAll = $ctx->session->canAccessUnassigned($context->getId());
+        if (!$seesAll) {
+            // Without a manager role the account sees discussions it takes part in, on submissions it works on.
+            $queries->where(fn ($q) => $q
+                ->whereHas('queryParticipants', fn ($p) => $p->where('user_id', $userId))
+                ->orWhereIn('assoc_id', DB::table('stage_assignments')->where('user_id', $userId)->select('submission_id')));
+        }
+        $candidates = $queries->orderByDesc('last_activity')->orderByDesc('query_id')->get();
+
+        $submissions = [];
+        $access = [];
+        $visible = [];
+        foreach ($candidates as $query) {
+            $submissionId = (int) $query->assocId;
+            $submissions[$submissionId] ??= Repo::submission()->get($submissionId);
+            $submission = $submissions[$submissionId];
+            if (!$submission) {
+                continue;
+            }
+            $participantIds = self::participantIds($query);
+            if (!$seesAll) {
+                $access[$submissionId] ??= [$ctx->session->accessibleStages($context, $submission), self::accessHelper($ctx, $submission)];
+                if (!self::visible($access[$submissionId][0], $access[$submissionId][1], $query, $participantIds, $userId)) {
+                    continue;
+                }
+            }
+            $visible[] = [$query, $participantIds, $submission];
+        }
+
+        $count = min(100, max(1, $ctx->intArg('count', 30)));
+        $page = array_slice($visible, max(0, $ctx->intArg('offset', 0)), $count);
+        $items = [];
+        foreach ($page as [$query, $participantIds, $submission]) {
+            $items[] = [
+                'submissionId' => $submission->getId(),
+                'submissionTitle' => $submission->getCurrentPublication()?->getLocalizedFullTitle(),
+            ] + self::summary($query, $participantIds);
+        }
+        return ['itemsMax' => count($visible), 'status' => $status, 'items' => $items];
+    }
+
+    /** @return int[] */
+    protected static function participantIds(Query $query): array
+    {
+        return QueryParticipant::withQueryId($query->id)->pluck('user_id')->map(intval(...))->all();
+    }
+
+    /** As the discussion grid: a stage of the account's, and it manages the stage or takes part. */
+    protected static function visible(array $stages, QueriesAccessHelper $helper, Query $query, array $participantIds, int $userId): bool
+    {
+        $stageId = (int) $query->stageId;
+        return !empty($stages[$stageId]) && ($helper->getCanListAll($stageId) || in_array($userId, $participantIds, true));
+    }
+
+    protected static function summary(Query $query, array $participantIds): array
+    {
+        $notes = Note::withAssoc(Application::ASSOC_TYPE_QUERY, $query->id)->withSort(Note::NOTE_ORDER_DATE_CREATED, \PKP\db\DAO::SORT_DIRECTION_ASC)->get();
+        $head = $notes->first();
+        $last = $notes->last();
+        return [
+            'discussionId' => $query->id,
+            'stage' => Formatter::stageName((int) $query->stageId),
+            'subject' => $head?->title,
+            'from' => $head ? Repo::user()->get((int) $head->userId, true)?->getFullName() : null,
+            'participants' => array_values(array_filter(array_map(fn ($id) => Repo::user()->get($id, true)?->getFullName(), $participantIds))),
+            'messages' => $notes->count(),
+            'closed' => (bool) $query->closed,
+            'lastActivity' => $last?->dateModified?->toDateTimeString() ?? $last?->dateCreated?->toDateTimeString(),
+            'lastFrom' => $last ? Repo::user()->get((int) $last->userId, true)?->getFullName() : null,
+        ];
     }
 
     public static function getDiscussion(ToolContext $ctx, array $args): array
