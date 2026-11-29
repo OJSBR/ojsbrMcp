@@ -64,6 +64,10 @@ class McpServer
         }
         $this->session = $auth;
 
+        if (!OjsbrMcpPlugin::ojsSupported()) {
+            return $this->unsupportedOjs();
+        }
+
         $body = $request->getContent();
         $message = json_decode($body, true);
         if (!is_array($message) || $body === '' || json_last_error() !== JSON_ERROR_NONE) {
@@ -90,6 +94,30 @@ class McpServer
             return response('', Response::HTTP_ACCEPTED);
         }
         return $this->json($isBatch ? $responses : $responses[0]);
+    }
+
+    /**
+     * The installed OJS is older than the one the plugin is certified on: every call is refused
+     * with the reason, instead of tools failing halfway on core functions the release lacks.
+     */
+    protected function unsupportedOjs(): JsonResponse
+    {
+        $current = OjsbrMcpPlugin::ojsVersion();
+        $this->audit->log([
+            'event' => AuditLog::EVENT_AUTH,
+            'result' => AuditLog::RESULT_ERROR,
+            'errorCode' => 'ojs_unsupported',
+            'credentialId' => $this->session?->credential->id,
+            'userId' => $this->session?->credential->userId,
+            'contextId' => $this->endpointContext?->getId(),
+            'message' => "OJS {$current} is older than " . OjsbrMcpPlugin::MIN_OJS_VERSION . '.',
+            'ip' => $this->ip,
+            'userAgent' => $this->userAgent,
+        ]);
+        return $this->json(
+            $this->error(null, self::INTERNAL_ERROR, "This OJS ({$current}) is older than the version the ojsbrMcp plugin is certified on (" . OjsbrMcpPlugin::MIN_OJS_VERSION . '). The tools are disabled until OJS is updated.'),
+            Response::HTTP_SERVICE_UNAVAILABLE
+        );
     }
 
     public static function acceptsEventStream(Request $request): bool

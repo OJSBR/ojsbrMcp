@@ -65,4 +65,16 @@ class PluginTest extends PKPTestCase
             }
         }
     }
+
+    public function testMinimumOjsVersion(): void
+    {
+        $plugin = \APP\plugins\generic\ojsbrMcp\OjsbrMcpPlugin::class;
+        $this->assertFalse($plugin::supportsOjsVersion('3.5.0.5'));
+        $this->assertFalse($plugin::supportsOjsVersion('3.4.0.9'));
+        $this->assertTrue($plugin::supportsOjsVersion($plugin::MIN_OJS_VERSION));
+        $this->assertTrue($plugin::supportsOjsVersion('3.5.0.7'));
+        $this->assertTrue($plugin::supportsOjsVersion('3.5.1.0'));
+        // The installation the tests run on is a certified one.
+        $this->assertTrue($plugin::ojsSupported(), 'Tests run on OJS ' . $plugin::ojsVersion() . ', older than ' . $plugin::MIN_OJS_VERSION . '.');
+    }
 }

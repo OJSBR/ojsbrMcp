@@ -174,6 +174,12 @@ msgstr "This journal was taken out of \"{$name}\"."
 msgid "plugins.generic.ojsbrMcp.create.account"
 msgstr "The credential will act as your account: {$user}."
 
+msgid "plugins.generic.ojsbrMcp.ojsUnsupported"
+msgstr "This plugin is certified on OJS {$required} or newer, and this site runs OJS {$current}. Credentials cannot be created and agents get an error until OJS is updated."
+
+msgid "plugins.generic.ojsbrMcp.create.blocked"
+msgstr "Creating credentials is disabled: update OJS to the version shown above."
+
 msgid "plugins.generic.ojsbrMcp.create.noJournals"
 msgstr "You have no journal where you can create credentials (plugin enabled and an editorial role)."
 

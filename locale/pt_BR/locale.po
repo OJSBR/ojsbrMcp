@@ -174,6 +174,12 @@ msgstr "Esta revista foi retirada de \"{$name}\"."
 msgid "plugins.generic.ojsbrMcp.create.account"
 msgstr "A credencial agirá como a sua conta: {$user}."
 
+msgid "plugins.generic.ojsbrMcp.ojsUnsupported"
+msgstr "Este plugin é homologado para o OJS {$required} ou superior, e este site usa o OJS {$current}. Não é possível criar credenciais, e os agentes recebem um erro até o OJS ser atualizado."
+
+msgid "plugins.generic.ojsbrMcp.create.blocked"
+msgstr "A criação de credenciais está desativada: atualize o OJS para a versão indicada acima."
+
 msgid "plugins.generic.ojsbrMcp.create.noJournals"
 msgstr "Você não tem revista onde possa criar credenciais (plugin ativo e papel editorial)."
 

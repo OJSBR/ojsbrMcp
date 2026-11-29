@@ -26,6 +26,8 @@ A generic plugin for **Open Journal Systems (OJS) 3.5** that puts a **[Model Con
 
 The first number of the version names the OJS line (5 = OJS 3.5). OMP and OPS are not supported.
 
+**Minimum OJS: 3.5.0.6.** On an older OJS 3.5 the plugin installs and its page opens, but it shows a warning, credentials cannot be created and the endpoint answers every call with an error (HTTP 503) until OJS is updated. Some tools use core functions that older releases lack.
+
 ## How it works
 
 ```
@@ -226,6 +228,8 @@ There is a rate limit per credential (default **120 tool calls per minute**; sit
 
 ## Install
 
+Requires **OJS 3.5.0.6 or newer** (see [Compatibility](#compatibility--branches)).
+
 1. Download `ojsbrMcp-<version>.tar.gz` from the [Releases](../../releases) (or from GHCR, see below).
 2. In OJS: **Settings › Website › Plugins › Upload a New Plugin**, send the `.tar.gz` (or extract it into `plugins/generic/` so you get `plugins/generic/ojsbrMcp/version.xml`, then run `php lib/pkp/tools/installPluginVersion.php plugins/generic/ojsbrMcp/version.xml`).
 3. Enable **OJSBR MCP (AI agents)** in each journal that will use it. The tables are created on install or on the first enabling.
@@ -388,6 +392,8 @@ Plugin genérico para **OJS 3.5** que oferece um **servidor MCP dentro do OJS**:
 - **Auditoria** de toda chamada (inclusive negadas e com falha), de toda autenticação recusada e de toda alteração de credencial, **sem tokens e sem conteúdo editorial**; gestores veem a da sua revista.
 - Ferramentas que alteram o OJS devolvem primeiro uma **prévia** e só aplicam com `confirm=true`, depois que a pessoa aprova.
 - Tela em **Configurações › MCP (agentes de IA)**: credenciais, nova credencial, auditoria, como conectar cada cliente e configurações. Traduções: inglês, português (Brasil) e espanhol.
+
+**Versão mínima: OJS 3.5.0.6.** Em OJS 3.5 mais antigo o plugin instala e a tela abre, mas mostra um aviso, não deixa criar credenciais e o endereço do MCP recusa todas as chamadas até o OJS ser atualizado.
 
 Instalação: envie o `.tar.gz` em *Configurações › Website › Plugins › Enviar um novo plugin*, ative nas revistas, crie a credencial e configure o cliente com o endereço `…/index.php/index/api/v1/mcp` e o cabeçalho `Authorization: Bearer <token>`.
 

@@ -13,6 +13,7 @@
 	<h1 class="app__pageHeading">{$pageTitle|escape}</h1>
 	<p class="ojsbrMcp__intro">{translate key="plugins.generic.ojsbrMcp.intro"}</p>
 
+	{if $ojsUnsupported && $error != $ojsUnsupported}<div class="ojsbrMcp__message ojsbrMcp__message--error" role="alert">{$ojsUnsupported|escape}</div>{/if}
 	{if $error}<div class="ojsbrMcp__message ojsbrMcp__message--error" role="alert">{$error|escape}</div>{/if}
 	{if $notice}<div class="ojsbrMcp__message ojsbrMcp__message--notice" role="status">{$notice|escape}</div>{/if}
 
@@ -101,7 +102,9 @@
 
 	{if $tab == "create"}
 		<section class="ojsbrMcp__panel">
-			{if !$creatableContexts}
+			{if $ojsUnsupported}
+				<p>{translate key="plugins.generic.ojsbrMcp.create.blocked"}</p>
+			{elseif !$creatableContexts}
 				<p>{translate key="plugins.generic.ojsbrMcp.create.noJournals"}</p>
 			{else}
 			<form method="post" action="{$pageUrl}/create" class="ojsbrMcp__form" autocomplete="off">
