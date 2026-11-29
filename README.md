@@ -230,6 +230,30 @@ There is a rate limit per credential (default **120 tool calls per minute**; sit
 2. In OJS: **Settings › Website › Plugins › Upload a New Plugin**, send the `.tar.gz` (or extract it into `plugins/generic/` so you get `plugins/generic/ojsbrMcp/version.xml`, then run `php lib/pkp/tools/installPluginVersion.php plugins/generic/ojsbrMcp/version.xml`).
 3. Enable **OJSBR MCP (AI agents)** in each journal that will use it. The tables are created on install or on the first enabling.
 4. Open **Settings › MCP (AI agents)**, create a credential, copy the token.
+5. *(Recommended)* Turn on text extraction for PDF and Word files, as shown below.
+
+### Text extraction from PDF and Word (recommended)
+
+`get_submission_file` with `format: "text"` lets an agent read a manuscript, a review file or a revision without downloading it. The plugin has no converter of its own: it uses the helper programs OJS uses to index files for search, and those are **off by default**. Out of the box only plain text, HTML and XML (JATS included) can be read. For PDF and Word files the tool answers `no_text`, and the agent has to download the whole file with `format: "file"` and read it on its own side.
+
+To turn it on:
+
+1. Install the programs on the server (on Debian/Ubuntu: `apt install poppler-utils docx2txt antiword`; on AlmaLinux/RHEL: `dnf install poppler-utils`; `docx2txt` and `antiword` are not in the base repositories, so take them from EPEL or install them by hand).
+2. In OJS's `config.inc.php`, section `[search]`, add one line per file type, with the full path of each program:
+
+```ini
+[search]
+; PDF
+index[application/pdf] = "/usr/bin/pdftotext -enc UTF-8 -nopgbrk %s - | /usr/bin/tr '[:cntrl:]' ' '"
+; Word (.docx)
+index[application/vnd.openxmlformats-officedocument.wordprocessingml.document] = "/usr/bin/docx2txt %s -"
+; Word 97-2003 (.doc)
+index[application/msword] = "/usr/bin/antiword %s"
+```
+
+- The setting covers the whole OJS installation: every journal on it, with or without the plugin.
+- It also lets OJS's own search find words inside the full text of these files. Files indexed before the change are only indexed again with `php tools/rebuildSearchIndex.php`.
+- Check a program with `which pdftotext` (or `docx2txt`, `antiword`). If OJS runs in a container, check inside the container and install the programs there.
 
 The site endpoint works as soon as one journal has the plugin enabled (the plugin keeps itself enabled at site level while any journal uses it, since OJS only loads plugins enabled for the site on site-level requests).
 
@@ -341,7 +365,7 @@ PHPUnit tests (`tests/`: class loading against pkp-lib, locales, tokens, audit s
 - Payments: fees, settings, completed payments and the publication fee; subscriptions (types, individual and institutional subscriptions) are not covered.
 - People: invitations follow the OJS 3.5 flow (the person accepts by email); passwords are never set by the agent. Accounts are changed only where `Validation::canAdminister()` allows.
 - No MCP resources or prompts; no server-initiated (`GET`) event stream.
-- File tools send and receive files as base64 within the size limit; text extraction depends on the parsers configured for OJS search (`pdftotext`, `antiword`…).
+- File tools send and receive files as base64 within the size limit; text extraction from PDF and Word files needs the helper programs of OJS search set in `config.inc.php` (off by default; see [Text extraction from PDF and Word](#text-extraction-from-pdf-and-word-recommended)).
 - The descriptions sent to agents are in English (models follow them best); the credential form shows them translated.
 
 ## Roadmap
@@ -366,6 +390,8 @@ Plugin genérico para **OJS 3.5** que oferece um **servidor MCP dentro do OJS**:
 - Tela em **Configurações › MCP (agentes de IA)**: credenciais, nova credencial, auditoria, como conectar cada cliente e configurações. Traduções: inglês, português (Brasil) e espanhol.
 
 Instalação: envie o `.tar.gz` em *Configurações › Website › Plugins › Enviar um novo plugin*, ative nas revistas, crie a credencial e configure o cliente com o endereço `…/index.php/index/api/v1/mcp` e o cabeçalho `Authorization: Bearer <token>`.
+
+**Recomendado — leitura de PDF e Word:** para o agente ler o texto de manuscritos e pareceres em PDF e Word (`get_submission_file` com `format: "text"`), instale `pdftotext` (pacote `poppler-utils`), `docx2txt` e `antiword` no servidor. Depois, ligue-os na seção `[search]` do `config.inc.php` com as linhas `index[...]` mostradas em [Text extraction from PDF and Word](#text-extraction-from-pdf-and-word-recommended). Sem isso, o OJS só lê texto puro, HTML e XML, e para PDF e Word a ferramenta responde `no_text`. A configuração vale para a instalação inteira e também melhora a busca do site.
 
 ## Credits & authorship
 
