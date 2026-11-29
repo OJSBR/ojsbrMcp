@@ -145,6 +145,15 @@ class McpAccessHandler extends Handler
         ];
     }
 
+    /** Why credentials cannot be created on this OJS (older than the certified one), or null. */
+    public static function unsupportedMessage(): ?string
+    {
+        if (OjsbrMcpPlugin::ojsSupported()) {
+            return null;
+        }
+        return __('plugins.generic.ojsbrMcp.ojsUnsupported', ['current' => OjsbrMcpPlugin::ojsVersion(), 'required' => OjsbrMcpPlugin::MIN_OJS_VERSION]);
+    }
+
     /** A translation, or the given text for tools added by other plugins (no locale key). */
     protected static function text(string $key, string $fallback): string
     {
@@ -276,6 +285,7 @@ class McpAccessHandler extends Handler
             ],
             'pageUrl' => $this->plugin->getPageUrl($request),
             'csrfToken' => $request->getSession()->token(),
+            'ojsUnsupported' => self::unsupportedMessage(),
         ]);
 
         $assetsUrl = $request->getBaseUrl() . '/' . $this->plugin->getPluginPath();
@@ -295,6 +305,9 @@ class McpAccessHandler extends Handler
     {
         if (!$request->isPost() || !$request->checkCSRF()) {
             return $this->index($args, $request, ['tab' => 'create', 'error' => __('form.csrfInvalid')]);
+        }
+        if (($unsupported = self::unsupportedMessage()) !== null) {
+            return $this->index($args, $request, ['tab' => 'create', 'error' => $unsupported]);
         }
         $user = $request->getUser();
         $allowed = $this->creatableContexts($user);

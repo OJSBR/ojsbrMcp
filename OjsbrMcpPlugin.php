@@ -29,6 +29,8 @@ use APP\template\TemplateManager;
 use Illuminate\Support\Facades\DB;
 use PKP\core\APIRouter;
 use PKP\core\PKPRequest;
+use PKP\db\DAORegistry;
+use PKP\site\VersionDAO;
 use PKP\linkAction\LinkAction;
 use PKP\linkAction\request\RedirectAction;
 use PKP\plugins\GenericPlugin;
@@ -43,6 +45,13 @@ class OjsbrMcpPlugin extends GenericPlugin
     /** Defaults of the site-wide settings. */
     public const DEFAULT_RATE_LIMIT = 120;
     public const DEFAULT_MAX_FILE_MB = 20;
+
+    /**
+     * The oldest OJS the plugin is certified on. On an older one it installs and the management
+     * page opens, but no credential can be created and the endpoint refuses every call: tools
+     * use core functions that older releases lack (e.g. canEditRepresentations, 3.5.0.6).
+     */
+    public const MIN_OJS_VERSION = '3.5.0.6';
 
     /**
      * @param string $category
@@ -138,6 +147,30 @@ class OjsbrMcpPlugin extends GenericPlugin
         $value = $this->getSetting(Application::SITE_CONTEXT_ID, 'maxFileMb');
         $mb = $value === null || $value === '' ? self::DEFAULT_MAX_FILE_MB : max(1, (int) $value);
         return $mb * 1048576;
+    }
+
+    /**
+     * The OJS version installed (e.g. "3.5.0.6"), from the versions table: unlike
+     * Application::getCurrentVersion() it also works without a web request (CLI, tests).
+     */
+    public static function ojsVersion(): string
+    {
+        static $version = null;
+        /** @var VersionDAO $versionDao */
+        $versionDao = DAORegistry::getDAO('VersionDAO');
+        return $version ??= ($versionDao->getCurrentVersion()?->getVersionString() ?? '0');
+    }
+
+    /** Whether a given OJS version is one the plugin is certified on (MIN_OJS_VERSION or newer). */
+    public static function supportsOjsVersion(string $version): bool
+    {
+        return version_compare($version, self::MIN_OJS_VERSION, '>=');
+    }
+
+    /** Whether the installed OJS is one the plugin is certified on. */
+    public static function ojsSupported(): bool
+    {
+        return self::supportsOjsVersion(self::ojsVersion());
     }
 
     /** Section editors (and assistants) of the journal may create credentials for themselves. */
