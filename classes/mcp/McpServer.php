@@ -64,10 +64,6 @@ class McpServer
         }
         $this->session = $auth;
 
-        if (!OjsbrMcpPlugin::ojsSupported()) {
-            return $this->unsupportedOjs();
-        }
-
         $body = $request->getContent();
         $message = json_decode($body, true);
         if (!is_array($message) || $body === '' || json_last_error() !== JSON_ERROR_NONE) {
@@ -97,27 +93,19 @@ class McpServer
     }
 
     /**
-     * The installed OJS is older than the one the plugin is certified on: every call is refused
-     * with the reason, instead of tools failing halfway on core functions the release lacks.
+     * Why the tools are off on this OJS (older than the one the plugin is certified on), or null.
+     * The session still connects and lists its tools, so the agent gets this text as the error of
+     * any tool it calls and can tell the person; an HTTP error would read as a server that is down.
      */
-    protected function unsupportedOjs(): JsonResponse
+    public static function unsupportedNotice(): ?string
     {
-        $current = OjsbrMcpPlugin::ojsVersion();
-        $this->audit->log([
-            'event' => AuditLog::EVENT_AUTH,
-            'result' => AuditLog::RESULT_ERROR,
-            'errorCode' => 'ojs_unsupported',
-            'credentialId' => $this->session?->credential->id,
-            'userId' => $this->session?->credential->userId,
-            'contextId' => $this->endpointContext?->getId(),
-            'message' => "OJS {$current} is older than " . OjsbrMcpPlugin::MIN_OJS_VERSION . '.',
-            'ip' => $this->ip,
-            'userAgent' => $this->userAgent,
-        ]);
-        return $this->json(
-            $this->error(null, self::INTERNAL_ERROR, "This OJS ({$current}) is older than the version the ojsbrMcp plugin is certified on (" . OjsbrMcpPlugin::MIN_OJS_VERSION . '). The tools are disabled until OJS is updated.'),
-            Response::HTTP_SERVICE_UNAVAILABLE
-        );
+        if (OjsbrMcpPlugin::ojsSupported()) {
+            return null;
+        }
+        return 'The ojsbrMcp tools are disabled on this site: it runs OJS ' . OjsbrMcpPlugin::ojsVersion()
+            . ', older than OJS ' . OjsbrMcpPlugin::MIN_OJS_VERSION . ', the version the plugin is certified on.'
+            . ' No tool can read or change anything until the site administrator updates OJS.'
+            . ' Tell the person this; do not answer from earlier results, which may be out of date.';
     }
 
     public static function acceptsEventStream(Request $request): bool
@@ -293,6 +281,9 @@ class McpServer
         $instructions = 'Editorial tools of Open Journal Systems, acting as the OJS account "' . $this->session->user->getUsername()
             . '" and limited to what that account may do. Journals: ' . ($journals ? implode('; ', $journals) : 'none available now') . '. '
             . 'Pass "journal" (URL path) when there is more than one. Start with list_journals or list_submissions.';
+        if (($notice = self::unsupportedNotice()) !== null) {
+            $instructions = $notice . ' ' . $instructions;
+        }
         if ($this->session->credential->confirmWrites) {
             $instructions .= ' Tools that change OJS (decisions, assignments, emails, publication) first return a preview: show it to the person and repeat the call with confirm=true only after they approve.';
         }
@@ -369,6 +360,9 @@ class McpServer
         try {
             if (!$tool) {
                 throw new JsonRpcError("Unknown tool: {$name}", self::INVALID_PARAMS);
+            }
+            if (($notice = self::unsupportedNotice()) !== null) {
+                throw new ToolError('ojs_unsupported', $notice);
             }
             if (!$credential->allowsTool($tool->name)) {
                 throw ToolError::denied('tool_not_allowed', "The tool {$tool->name} is not enabled for this credential.");

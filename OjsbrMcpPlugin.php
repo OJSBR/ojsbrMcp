@@ -48,7 +48,7 @@ class OjsbrMcpPlugin extends GenericPlugin
 
     /**
      * The oldest OJS the plugin is certified on. On an older one it installs and the management
-     * page opens, but no credential can be created and the endpoint refuses every call: tools
+     * page opens, but no credential can be created and every tool call returns ojs_unsupported: tools
      * use core functions that older releases lack (e.g. canEditRepresentations, 3.5.0.6).
      */
     public const MIN_OJS_VERSION = '3.5.0.6';
