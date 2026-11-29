@@ -1,5 +1,22 @@
-on: [push, pull_request]
+# Pull requests run once (pull_request); pushes only on the stable branches, so a branch with an
+# open PR is not tested twice and tags (tested on the merge) do not run again. Documentation-only
+# changes do not run the tests.
+on:
+  push:
+    branches:
+      - 'stable-3_*_*'
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
+  pull_request:
+    paths-ignore:
+      - '**.md'
+      - 'docs/**'
 name: ojsbrMcp
+# A new push to the same PR or branch cancels the run still going.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   # pkp/pkp-github-actions clones the plugin anonymously: it only runs while the repository is public.
   ojsbrMcp:
