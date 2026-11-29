@@ -97,7 +97,7 @@ The first number of the version names the OJS line (5 = OJS 3.5). OMP and OPS ar
 | review | `unassign_reviewer` | ✎⚠ | Cancel a review the reviewer accepted, or remove an invitation not yet answered. Notifies the reviewer unless sendEmail=false. |
 | review | `reinstate_reviewer` | ✎ | Reinstate a cancelled review. Notifies the reviewer unless sendEmail=false. |
 | review | `confirm_review` | ✎ | Mark a review as read and considered by the editor (as the "Confirm" button does), optionally rating the reviewer (1-5), and optionally thank the reviewer by email. |
-| discussions | `list_discussions` |  | Discussions of a submission visible to the account, per stage: subject, participants, number of messages, open or closed, last activity. |
+| discussions | `list_discussions` |  | Discussions visible to the account: subject, stage, participants, number of messages, open or closed, last activity and who wrote last. With `submissionId`, those of the submission; without it, those of the whole journal (open ones by default, most recent first, paged). `awaitingReply=true` lists the open discussions the account takes part in whose latest message is from someone else. |
 | discussions | `get_discussion` |  | All messages of a discussion, with author, date and attached files. |
 | discussions | `create_discussion` | ✎ | Start a discussion on a stage of a submission with participants of that stage (editors, authors, copyeditors...). Each participant is notified by email. |
 | discussions | `reply_discussion` | ✎ | Add a message to a discussion; the other participants are notified by email. Replying to a closed discussion reopens it. |

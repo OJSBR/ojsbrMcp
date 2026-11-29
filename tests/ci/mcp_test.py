@@ -149,6 +149,12 @@ if sub:
     check('get_submission', not r['isError'] and r['data'].get('submissionId', r['data'].get('id')) == sub, r)
     r = tool(T, 'get_submission_workflow', {'submissionId': sub})
     check('get_submission_workflow', not r['isError'], r)
+    r = tool(T, 'list_discussions', {'submissionId': sub})
+    check('list_discussions of a submission', not r['isError'] and r['data'].get('submissionId') == sub, r)
+r = tool(T, 'list_discussions', {'status': 'all', 'count': 5})
+check('list_discussions across the journal', not r['isError'] and isinstance(r['data'].get('itemsMax'), int) and len(r['data'].get('items', [])) <= 5, r)
+r = tool(T, 'list_discussions', {'awaitingReply': True})
+check('list_discussions awaiting a reply: open ones only', not r['isError'] and all(not i['closed'] for i in r['data'].get('items', [])), r)
 for name in ('list_issues', 'list_users', 'get_journal_settings', 'list_sections', 'list_plugins'):
     if name in all_names:
         r = tool(T, name)
