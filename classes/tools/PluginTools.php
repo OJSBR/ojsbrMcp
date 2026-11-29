@@ -165,7 +165,7 @@ class PluginTools
     protected static function enabledIn(Plugin $plugin, int $contextId): bool
     {
         if ($plugin instanceof ThemePlugin) {
-            return $plugin->getEnabled($contextId);
+            return (bool) $plugin->getEnabled($contextId); // null when the theme never saved the setting
         }
         return method_exists($plugin, 'getEnabled') ? (bool) $plugin->getEnabled($contextId) : true;
     }

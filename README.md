@@ -325,7 +325,13 @@ read ID TOKEN2 <<< "$(tools/dev/ojs.sh php plugins/generic/ojsbrMcp/tools/dev/ad
 python3 tools/dev/manager_test.py "$TOKEN2" 2                      # people, settings, payments, DOIs, SSE progress
 ```
 
-PHPUnit tests (`tests/`: class loading against pkp-lib, locales, tokens, audit sanitising, tool schemas, token extraction) run in CI through `pkp/pkp-github-actions`, or in the dev container with [`tools/dev/phpunit-bootstrap.php`](tools/dev/phpunit-bootstrap.php). `tools/` and `tests/` are left out of the package.
+PHPUnit tests (`tests/`: class loading against pkp-lib, locales, tokens, audit sanitising, tool schemas, token extraction) run in the dev container with [`tools/dev/phpunit-bootstrap.php`](tools/dev/phpunit-bootstrap.php). `tools/` and `tests/` are left out of the package.
+
+**CI.** On every push, `pkp/pkp-github-actions` builds OJS `stable-3_5_0` with the PKP test dataset on PHP 8.2 and 8.3, each with MySQL and PostgreSQL, and runs [`.github/actions/tests.sh`](.github/actions/tests.sh):
+
+1. [`tests/ci/setup.php`](tests/ci/setup.php) `install`: registers the plugin version, creates the tables, adds a second journal (nobody has a role in it) and enables the plugin in every journal;
+2. the PHPUnit tests above;
+3. [`tests/ci/mcp_test.py`](tests/ci/mcp_test.py) against the running OJS, over HTTP: authentication (no token, unknown token, `X-MCP-Token`), `initialize`/notifications/`ping`, `tools/list` per credential (narrow, read-only, full; tools of OJSBR plugins not installed hidden), reading tools on the dataset submissions, authorization (tool and journal outside the credential, journal where the account has no role, submission of another journal), preview then `confirm=true` write through the OJS validation, SSE with progress, a role removed and given back between calls, revocation, and the audit log (calls, previews and refusals recorded; no token, no content). It runs as a manager of the dataset journal who is not a site administrator. Locally: `OJS_BASE=http://localhost:8090/index.php OJS_PHP="docker exec -w /var/www/html ojsbrmcp-ojs-1 php" python3 tests/ci/mcp_test.py`.
 
 ## Limitations
 

@@ -12,8 +12,8 @@
 <version>
 	<application>ojsbrMcp</application>
 	<type>plugins.generic</type>
-	<release>5.2.0.0</release>
-	<date>2026-11-28</date>
+	<release>5.2.0.1</release>
+	<date>2026-11-29</date>
 	<lazy-load>1</lazy-load>
 	<class>OjsbrMcpPlugin</class>
 </version>
