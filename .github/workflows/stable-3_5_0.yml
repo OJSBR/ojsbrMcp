@@ -1,6 +1,7 @@
-# Pull requests run once (pull_request); pushes only on the stable branches, so a branch with an
-# open PR is not tested twice and tags (tested on the merge) do not run again. Documentation-only
-# changes do not run the tests.
+# Tests run only on pushes to the stable branches (the merge), never on pull requests or other
+# branches, so each change is tested once. To test a branch before merging: Actions → ojsbrMcp →
+# Run workflow (or `gh workflow run stable-3_5_0.yml --ref <branch>`). Tags are not tested again
+# (they were tested on the merge). Documentation-only changes do not run the tests.
 on:
   push:
     branches:
@@ -8,32 +9,26 @@ on:
     paths-ignore:
       - '**.md'
       - 'docs/**'
-  pull_request:
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
+  workflow_dispatch:
 name: ojsbrMcp
-# A new push to the same PR or branch cancels the run still going.
+# A new push to the same branch cancels the run still going.
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   # pkp/pkp-github-actions clones the plugin anonymously: it only runs while the repository is public.
+  # Two combinations instead of four: both PHP versions and both databases are still covered
+  # (8.3 + MySQL, 8.2 + PostgreSQL), at half the runner time.
   ojsbrMcp:
     if: ${{ !github.event.repository.private }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 30
     strategy:
       fail-fast: false
       matrix:
         include:
           - application: ojs
             php-version: 8.3
-            database: mysql
-          - application: ojs
-            php-version: 8.3
-            database: pgsql
-          - application: ojs
-            php-version: 8.2
             database: mysql
           - application: ojs
             php-version: 8.2
@@ -52,6 +47,7 @@ jobs:
   lint:
     if: ${{ github.event.repository.private }}
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     strategy:
       matrix:
         php-version: ['8.2', '8.3', '8.4']
